@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athan · Living Room</title>
+<!-- Living-room profile of athan-tv: 1024x768 touch panel on a Celeron J1900.
+     Kept light on purpose: no backdrop blur, no background photos, one CSS-transform ticker. -->
+<style>
+  :root{
+    --bg:#0d1420; --panel:#152033; --panel2:#1b2940; --line:#26364f;
+    --text:#eef2f8; --muted:#93a3ba; --gold:#e7c46a; --green:#5fd39a; --red:#ff7a6b; --amber:#ffb547;
+    --touch:56px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+    font-family:"Noto Sans","DejaVu Sans",sans-serif;-webkit-user-select:none;user-select:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .ar{font-family:"Amiri","Noto Naskh Arabic","Noto Sans Arabic",serif}
+  .app{display:grid;grid-template-rows:118px 1fr 64px 48px;height:100vh}
+
+  /* top bar */
+  .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:10px 18px;
+    background:var(--panel);border-bottom:1px solid var(--line)}
+  .clock{font-size:66px;font-weight:700;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .clock small{font-size:24px;font-weight:600;color:var(--muted);margin-left:6px}
+  .dates{line-height:1.3;min-width:0}
+  .greg{font-size:22px;font-weight:600}
+  .hijri{font-size:18px;color:var(--muted)}
+  .hijri .ar{font-size:21px;color:var(--gold);margin-left:10px;unicode-bidi:isolate}
+  .next{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 16px;text-align:right;min-width:250px}
+  .next .lbl{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .next .nm{font-size:26px;font-weight:700}
+  .next .nm .ar{font-size:22px;color:var(--gold);margin-left:8px;font-weight:400}
+  .next .cd{font-size:32px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+  .next.soon .cd{color:var(--amber)}
+  .ramadan{display:none;font-size:16px;color:var(--green);margin-top:2px}
+  body.is-ramadan .ramadan{display:block}
+
+  /* main area: one view per tab */
+  .views{position:relative;overflow:hidden}
+  .view{position:absolute;inset:0;padding:14px 18px;display:none}
+  .view.on{display:block}
+
+  /* Home */
+  .home{display:grid;grid-template-columns:400px 1fr;gap:16px;height:100%}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card h2{font-size:16px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;
+    padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .badge{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:999px;background:#3a2a1a;color:var(--amber)}
+  .badge.hidden{display:none}
+  .plist{flex:1;display:flex;flex-direction:column}
+  .prow{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);min-height:var(--touch)}
+  .prow:last-child{border-bottom:0}
+  .prow .pn{font-size:26px;font-weight:600}
+  .prow .pn .ar{font-size:22px;color:var(--muted);margin-left:10px;font-weight:400}
+  .prow .pt{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+  .prow .pt small{font-size:16px;color:var(--muted);margin-left:4px;font-weight:600}
+  .prow.info .pn,.prow.info .pt{color:var(--muted);font-weight:500}
+  .prow.active{background:linear-gradient(90deg,rgba(231,196,106,.22),rgba(231,196,106,.06));box-shadow:inset 5px 0 0 var(--gold)}
+  .prow.active .pn,.prow.active .pt{color:var(--gold)}
+  .method{font-size:12px;color:var(--muted);padding:6px 16px;border-top:1px solid var(--line)}
+
+  .cal{flex:1;overflow:hidden;display:flex;flex-direction:column}
+  .cday{padding:9px 16px;border-bottom:1px solid var(--line)}
+  .cday:last-child{border-bottom:0}
+  .cday .dl{font-size:19px;font-weight:700;margin-bottom:3px}
+  .cday .dl small{font-size:15px;color:var(--muted);font-weight:500;margin-left:8px}
+  .cday.today .dl{color:var(--gold)}
+  .ev{font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev .t{display:inline-block;min-width:104px;margin-right:6px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ev.allday .t{color:var(--green)}
+  .none{font-size:17px;color:var(--muted)}
+  .more{font-size:15px;color:var(--muted)}
+  .empty{padding:24px 16px;font-size:19px;color:var(--muted);line-height:1.5}
+
+  /* Week */
+  .week{height:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .wday{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+  .wday.today{border-color:var(--gold)}
+  .wday .dl{font-size:17px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:6px}
+  .wday .dl small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+  .wday.today .dl{color:var(--gold)}
+  .wev{font-size:15px;line-height:1.3;margin-bottom:7px;overflow-wrap:anywhere}
+  .wev .t{display:block;font-size:13px;color:var(--muted)}
+  .wev.allday{color:var(--green)}
+
+  /* Lists */
+  .lists{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .litem{display:flex;align-items:center;gap:12px;min-height:var(--touch);padding:6px 16px;border-bottom:1px solid var(--line);font-size:21px}
+  .litem:last-child{border-bottom:0}
+  .litem .box{width:26px;height:26px;border:2px solid var(--muted);border-radius:7px;flex:none}
+  .litem .due{margin-left:auto;font-size:14px;color:var(--muted)}
+  .litem.high .box{border-color:var(--red)}
+  .litem .due.over{color:var(--red)}
+
+  /* Photos */
+  .photos{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:22px;line-height:1.6}
+
+  /* weather + alert strip */
+  .wx{display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--panel);border-top:1px solid var(--line);overflow:hidden}
+  .wx .wi{font-size:34px;line-height:1}
+  .wx .wt{font-size:30px;font-weight:700}
+  .wx .wd{font-size:16px;color:var(--muted);line-height:1.3;white-space:nowrap}
+  .wx .wd b{color:var(--text);font-weight:600}
+  .alert{margin-left:auto;max-width:430px;font-size:16px;padding:7px 12px;border-radius:10px;background:#1f3348;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .alert.moderate{background:#4a3612}
+  .alert.severe{background:#5a1f1f}
+  .alert.hidden{display:none}
+
+  /* tabs + ticker share the bottom row */
+  .bottom{display:grid;grid-template-columns:auto 1fr;background:#0a0f18;border-top:1px solid var(--line)}
+  .tabs{display:flex}
+  .tab{min-width:104px;min-height:48px;padding:0 14px;border:0;border-right:1px solid var(--line);background:transparent;
+    color:var(--muted);font:600 18px/48px "Noto Sans",sans-serif;cursor:pointer}
+  .tab.on{color:var(--bg);background:var(--gold)}
+  .ticker{position:relative;overflow:hidden;white-space:nowrap}
+  .track{position:absolute;top:0;left:0;height:48px;line-height:48px;font-size:19px;will-change:transform}
+  .nitem{margin:0 6px}
+  .nsrc{font-size:13px;color:var(--muted);margin-left:8px}
+  .nsep{color:var(--gold);margin:0 14px;font-size:12px}
+  @keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .status{position:absolute;right:18px;bottom:8px;font-size:13px;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="clock" id="clock">--:--</div>
+    <div class="dates">
+      <div class="greg" id="greg">&nbsp;</div>
+      <div class="hijri"><span id="hijri">&nbsp;</span><span class="ar" lang="ar" dir="rtl" id="hijriAr"></span></div>
+      <div class="ramadan" id="ramadan"></div>
+    </div>
+    <div class="next" id="next">
+      <div class="lbl">Next prayer</div>
+      <div class="nm" id="nextName">—</div>
+      <div class="cd" id="nextCd">&nbsp;</div>
+    </div>
+  </header>
+
+  <main class="views">
+    <section class="view on" id="view-home">
+      <div class="home">
+        <div class="card">
+          <h2>Prayer times today</h2>
+          <div class="plist" id="plist"></div>
+          <div class="method" id="method">&nbsp;</div>
+        </div>
+        <div class="card">
+          <h2>Family calendar <span class="badge hidden" id="calBadge">offline</span></h2>
+          <div class="cal" id="cal"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-week"><div class="week" id="week"></div></section>
+    <section class="view" id="view-lists"><div class="lists" id="lists"></div></section>
+    <section class="view" id="view-photos"><div class="photos">Photo slideshow is coming soon.<br>(Immich “Living Room” album)</div></section>
+    <div class="status" id="status"></div>
+  </main>
+
+  <section class="wx" id="wx">
+    <div class="wi" id="wIcon"></div>
+    <div class="wt" id="wTemp"></div>
+    <div class="wd" id="wDetail"></div>
+    <div class="alert hidden" id="alert"></div>
+  </section>
+
+  <footer class="bottom">
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-view="home">Home</button>
+      <button class="tab" data-view="week">Week</button>
+      <button class="tab" data-view="lists">Lists</button>
+      <button class="tab" data-view="photos">Photos</button>
+    </nav>
+    <div class="ticker"><div class="track" id="track"></div></div>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+/* Defaults; config.js (generated by apply-config.sh from /etc/athan-tv/athan.conf) overrides them. */
+const CONFIG = Object.assign({
+  latitude: 40.7128, longitude: -74.0060, method: 2, school: 1, tune: "",
+  familyDays: 4,            // Home shows today + 3 days
+  newsSpeed: 0.055,         // screen-widths per second
+  homeAfterSeconds: 90      // other tabs fall back to Home after this long without a touch
+}, window.ATHAN_CONFIG || {});
+
+const PRAYERS = [
+  { key: "Fajr", ar: "الفجر" }, { key: "Sunrise", ar: "الشروق", info: true },
+  { key: "Dhuhr", ar: "الظهر" }, { key: "Asr", ar: "العصر" },
+  { key: "Maghrib", ar: "المغرب" }, { key: "Isha", ar: "العشاء" }
+];
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const toArDigits = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const toMin = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt12(hhmm){ let [h, m] = hhmm.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return { t: `${h}:${pad(m)}`, ap }; }
+const hm12 = d => `${d.getHours() % 12 || 12}:${pad(d.getMinutes())} ${d.getHours() >= 12 ? "PM" : "AM"}`;
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+async function getJSON(url, ms = 15000){
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+
+/* ---------- prayer times: the scheduler's timings.json first, Aladhan as a fallback ---------- */
+let T = null, timingsRetry = null;
+const todayKey = (d = new Date()) => `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
+
+function record(key, data){
+  const t = data.timings, h = data.date.hijri, timings = {};
+  PRAYERS.forEach(p => timings[p.key] = String(t[p.key]).split(" ")[0]);
+  timings.Imsak = String(t.Imsak || t.Fajr).split(" ")[0];
+  return {
+    key, timings,
+    hijriMonth: Number(h.month.number),
+    hijri: `${h.day} ${h.month.en} ${h.year} AH`,
+    hijriAr: `${toArDigits(Number(h.day))} ${h.month.ar} ${toArDigits(h.year)} هـ`,
+    method: data.meta && data.meta.method ? data.meta.method.name : ""
+  };
+}
+async function loadTimings(){
+  const key = todayKey();
+  const cached = store.get("lr-timings");
+  if (cached && cached.key === key) apply(cached);
+  try {
+    const j = await getJSON("timings.json?t=" + Date.now());
+    const same = j.date === key && Number(j.latitude) === Number(CONFIG.latitude)
+      && Number(j.longitude) === Number(CONFIG.longitude) && Number(j.method) === Number(CONFIG.method)
+      && Number(j.school) === Number(CONFIG.school) && String(j.tune || "") === String(CONFIG.tune || "");
+    if (same) { const rec = record(key, j.data); store.set("lr-timings", rec); apply(rec); setStatus(""); return; }
+  } catch(e) { /* fall through to Aladhan */ }
+  try {
+    const url = `https://api.aladhan.com/v1/timings/${key}?latitude=${CONFIG.latitude}&longitude=${CONFIG.longitude}`
+      + `&method=${CONFIG.method}&school=${CONFIG.school}` + (CONFIG.tune ? `&tune=${CONFIG.tune}` : "");
+    const rec = record(key, (await getJSON(url)).data);
+    store.set("lr-timings", rec); apply(rec); setStatus("");
+    clearTimeout(timingsRetry); timingsRetry = setTimeout(loadTimings, 5 * 60000);   // switch to the scheduler's file when it appears
+  } catch(e) {
+    if (!(cached && cached.key === key)) setStatus("Prayer times unavailable — retrying…");
+    clearTimeout(timingsRetry); timingsRetry = setTimeout(loadTimings, 60000);
+  }
+}
+function apply(rec){
+  T = rec;
+  $("hijri").textContent = rec.hijri;
+  $("hijriAr").textContent = rec.hijriAr;
+  $("method").textContent = `${rec.method || "Method " + CONFIG.method} · Asr: ${Number(CONFIG.school) ? "Hanafi" : "Standard"}`;
+  document.body.classList.toggle("is-ramadan", rec.hijriMonth === 9);
+  const friday = new Date().getDay() === 5;
+  $("plist").innerHTML = PRAYERS.map(p => {
+    const jumuah = p.key === "Dhuhr" && friday;
+    const f = fmt12(rec.timings[p.key]);
+    return `<div class="prow${p.info ? " info" : ""}" id="row-${p.key}">
+      <div class="pn">${jumuah ? "Jumu'ah" : p.key}<span class="ar" lang="ar">${jumuah ? "الجمعة" : p.ar}</span></div>
+      <div class="pt">${f.t}<small>${f.ap}</small></div></div>`;
+  }).join("");
+  tick();
+}
+
+/* ---------- clock, next prayer, Ramadan ---------- */
+let lastDay = new Date().toDateString();
+const cdText = mins => { const s = Math.max(0, Math.round(mins * 60)); return `${Math.floor(s / 3600)}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; };
+function tick(){
+  const now = new Date();
+  $("clock").innerHTML = `${now.getHours() % 12 || 12}:${pad(now.getMinutes())}<small>${now.getHours() >= 12 ? "PM" : "AM"}</small>`;
+  $("greg").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  if (now.toDateString() !== lastDay) { lastDay = now.toDateString(); loadTimings(); loadFamily(); }
+  if (now.getHours() === 3 && now.getMinutes() === 0 && performance.now() > 120000) location.reload();   // daily fresh start
+  if (!T) return;
+
+  const nowMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  const real = PRAYERS.filter(p => !p.info);
+  let active = null;
+  real.forEach(p => { if (toMin(T.timings[p.key]) <= nowMin) active = p.key; });
+  if (!active) active = "Isha";
+  if (nowMin >= toMin(T.timings.Sunrise) && nowMin < toMin(T.timings.Dhuhr)) active = null;
+  PRAYERS.forEach(p => { const r = $("row-" + p.key); if (r) r.classList.toggle("active", p.key === active); });
+
+  let next = real.find(p => toMin(T.timings[p.key]) > nowMin), diff;
+  if (next) diff = toMin(T.timings[next.key]) - nowMin;
+  else { next = real[0]; diff = (1440 - nowMin) + toMin(T.timings.Fajr); }
+  const jumuah = next.key === "Dhuhr" && now.getDay() === 5;
+  $("nextName").innerHTML = `${jumuah ? "Jumu'ah" : next.key}<span class="ar" lang="ar">${jumuah ? "الجمعة" : next.ar}</span>`;
+  $("nextCd").textContent = cdText(diff);
+  $("next").classList.toggle("soon", diff <= 10);
+
+  if (T.hijriMonth === 9) {
+    const sehri = toMin(T.timings.Imsak), iftar = toMin(T.timings.Maghrib);
+    const s = fmt12(T.timings.Imsak), i = fmt12(T.timings.Maghrib);
+    let line = `Sehri ends ${s.t} ${s.ap} · Iftar ${i.t} ${i.ap}`;
+    if (nowMin < sehri) line += ` · sehri in ${cdText(sehri - nowMin)}`;
+    else if (nowMin < iftar) line += ` · iftar in ${cdText(iftar - nowMin)}`;
+    $("ramadan").textContent = "🌙 " + line;
+  }
+}
+
+/* ---------- family calendar + lists (backend: /api/family) ---------- */
+function evHTML(e, cls){
+  const t = e.time ? e.time : "All day";
+  return `<div class="${cls}${e.time ? "" : " allday"}"><span class="t">${esc(t)}</span>${esc(e.title)}</div>`;
+}
+function renderFamily(f){
+  const days = f.days || [];
+  $("calBadge").classList.toggle("hidden", !f.configured || f.online);
+  if (!f.configured && !days.length) {
+    const msg = `Family calendar not set up yet.<br><small>Add the Nextcloud app password to /etc/athan-tv/secrets.env.</small>`;
+    $("cal").innerHTML = `<div class="empty">${msg}</div>`;
+    $("week").innerHTML = `<div class="empty" style="grid-column:1/-1">${msg}</div>`;
+    $("lists").innerHTML = `<div class="empty" style="grid-column:1/-1">${msg}</div>`;
+    return;
+  }
+  const upd = f.updated ? new Date(f.updated * 1000) : null;
+  $("calBadge").textContent = upd ? `offline · ${hm12(upd)}` : "offline";
+
+  $("cal").innerHTML = days.slice(0, CONFIG.familyDays).map(d => {
+    const evs = d.events.slice(0, d.today ? 5 : 3);
+    const more = d.total > evs.length ? `<div class="more">+${d.total - evs.length} more</div>` : "";
+    return `<div class="cday${d.today ? " today" : ""}"><div class="dl">${esc(d.label)}<small>${esc(d.sub)}</small></div>
+      ${evs.map(e => evHTML(e, "ev")).join("") || '<div class="none">Nothing planned</div>'}${more}</div>`;
+  }).join("");
+
+  $("week").innerHTML = days.slice(0, 7).map(d => {
+    const more = d.total > d.events.length ? `<div class="more">+${d.total - d.events.length} more</div>` : "";
+    return `<div class="wday${d.today ? " today" : ""}"><div class="dl">${esc(d.label)}<small>${esc(d.sub)}</small></div>
+      ${d.events.map(e => evHTML(e, "wev")).join("") || '<div class="none">—</div>'}${more}</div>`;
+  }).join("");
+
+  const lists = f.lists || [];
+  $("lists").innerHTML = lists.length ? lists.slice(0, 2).map(l => {
+    const items = l.items.map(i => `<div class="litem${i.high ? " high" : ""}"><span class="box"></span>${esc(i.title)}
+      ${i.due ? `<span class="due${i.due === "Overdue" ? " over" : ""}">${esc(i.due)}</span>` : ""}</div>`).join("");
+    const more = l.total > l.items.length ? `<div class="litem more">+${l.total - l.items.length} more</div>` : "";
+    return `<div class="card"><h2>${esc(l.name)} <span>${l.total}</span></h2><div style="overflow:hidden">${items || '<div class="empty">All done ✓</div>'}${more}</div></div>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1">No lists found (expected Groceries and To-do).</div>`;
+}
+async function loadFamily(){
+  try { renderFamily(await getJSON("api/family")); }
+  catch(e) { $("calBadge").classList.remove("hidden"); }          // backend down: keep what is shown
+}
+
+/* ---------- weather + alerts (weather.json from fetch-weather.py) ---------- */
+let alerts = [], alertIdx = 0;
+async function loadWeather(){
+  try {
+    const w = await getJSON("weather.json?t=" + Date.now());
+    const stale = Date.now() / 1000 - (w.updated || 0) > 3 * 3600;
+    const c = w.current || {}, t = w.today || {};
+    if (!stale && c.temp !== undefined) {
+      $("wIcon").textContent = c.icon || "";
+      $("wTemp").textContent = `${c.temp}°F`;
+      $("wDetail").innerHTML = `${esc(c.text || "")} · feels <b>${c.feels}°</b><br>H <b>${t.high}°</b> L <b>${t.low}°</b> · rain <b>${t.rain_chance ?? 0}%</b> · wind <b>${c.wind} mph</b>`;
+    } else { $("wIcon").textContent = ""; $("wTemp").textContent = ""; $("wDetail").textContent = "Weather unavailable"; }
+    alerts = stale ? [] : (w.alerts || []); alertIdx = 0; showAlert();
+  } catch(e) { /* keep last shown */ }
+}
+function showAlert(){
+  const el = $("alert");
+  if (!alerts.length) { el.classList.add("hidden"); return; }
+  const a = alerts[alertIdx % alerts.length];
+  el.className = "alert" + (a.level === "moderate" || a.level === "severe" ? " " + a.level : "");
+  el.textContent = `${a.icon || "⚠️"} ${a.text}` + (alerts.length > 1 ? `  (${alertIdx % alerts.length + 1}/${alerts.length})` : "");
+}
+
+/* ---------- news ticker: Bengali feeds + the NYC feeds (US_NEWS_FEEDS on this box) ---------- */
+let tickerSig = "";
+async function loadNews(){
+  try {
+    const j = await getJSON("news.json?t=" + Date.now());
+    const bn = (j.bn || j.items || []).filter(i => i && i.title), us = (j.us || []).filter(i => i && i.title);
+    const items = [];
+    for (let k = 0; k < Math.max(bn.length, us.length); k++) { if (bn[k]) items.push(bn[k]); if (us[k]) items.push(us[k]); }
+    const sig = JSON.stringify(items);
+    if (sig === tickerSig) return;               // unchanged: don't restart mid-headline
+    tickerSig = sig;
+    const track = $("track");
+    if (!items.length) { track.innerHTML = ""; return; }
+    const one = items.map(i => `<span class="nitem">${esc(i.title)}<span class="nsrc">${esc(i.source || "")}</span></span>`).join('<span class="nsep">◆</span>') + '<span class="nsep">◆</span>';
+    track.innerHTML = one + one;
+    requestAnimationFrame(() => {
+      const secs = Math.max(30, (track.scrollWidth / 2) / (window.innerWidth * CONFIG.newsSpeed));
+      track.style.animation = "none"; void track.offsetWidth;
+      track.style.animation = `tscroll ${secs}s linear infinite`;
+    });
+  } catch(e) { /* keep scrolling what we have */ }
+}
+
+/* ---------- tabs ---------- */
+let homeTimer = null;
+function show(view){
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + view));
+  clearTimeout(homeTimer);
+  if (view !== "home") homeTimer = setTimeout(() => show("home"), CONFIG.homeAfterSeconds * 1000);
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) show(b.dataset.view); });
+document.addEventListener("pointerdown", () => {
+  const on = document.querySelector(".tab.on");
+  if (on && on.dataset.view !== "home") show(on.dataset.view);              // a touch restarts the countdown
+}, true);
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+function setStatus(msg){ $("status").textContent = msg || ""; }
+
+/* ---------- start ---------- */
+if (/^#(week|lists|photos)$/.test(location.hash)) show(location.hash.slice(1));   // e.g. for screenshots
+loadTimings(); loadFamily(); loadWeather(); loadNews();
+tick(); setInterval(tick, 1000);
+setInterval(loadFamily, 60 * 1000);
+setInterval(loadWeather, 5 * 60 * 1000);
+setInterval(loadNews, 5 * 60 * 1000);
+setInterval(() => { alertIdx++; showAlert(); }, 12000);
+</script>
+</body>
+</html>

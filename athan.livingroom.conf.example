@@ -1,0 +1,42 @@
+# /etc/athan-tv/athan.conf -- athan-tv settings for the LIVING-ROOM profile (touch panel).
+# No secrets in this file (it is world-readable: the kiosk user's screen timers read it).
+# CalDAV credentials go in /etc/athan-tv/secrets.env (chmod 600), see docs/LIVINGROOM.md.
+# After editing:  sudo /opt/athan/apply-config.sh && sudo systemctl restart athan-local
+
+PROFILE=livingroom
+
+# ---- Location & calculation (same meaning as athan.conf.example) ----
+LATITUDE=40.7128
+LONGITUDE=-74.0060
+METHOD=2
+SCHOOL=1
+TUNE=""
+
+# ---- Adhan on this box ----
+# Prayers this box plays the adhan for; the page always shows all five. Empty = silent box.
+PLAY_ADHAN="Fajr Dhuhr Asr Maghrib Isha"
+AUDIO_OUTPUT=pipewire          # the kiosk user's PipeWire session owns the speaker
+PIPEWIRE_USER=putu
+AUDIO=/opt/athan/adhan.mp3
+FAJR_AUDIO=/opt/athan/adhan-fajr.mp3
+SCALE=""                       # mpg123 volume scale (32768 = 100%)
+FAJR_SCALE=""
+
+# ---- Family calendar + lists (Nextcloud via the local backend) ----
+FAMILY=true
+FAMILY_LISTS="Groceries, To-do"   # task lists shown on the Lists tab, in order
+LR_CALENDAR_DAYS=4                # Home: today + 3 days
+
+# ---- Weather & news ----
+WEATHER=true
+NEWS_TICKER=true
+NEWS_FEEDS="BBC বাংলা|https://feeds.bbci.co.uk/bengali/rss.xml;DW বাংলা|https://rss.dw.com/rdf/rss-ben-all"
+US_NEWS_TICKER=true            # on this box the "US" feed group carries NYC local news
+US_NEWS_LABEL="NYC"
+US_NEWS_FEEDS="amNY|https://www.amny.com/feed/;Gothamist|https://gothamist.com/feed"
+NEWS_SPEED=0.055
+
+# Not used on the living-room page
+BREAKING_NEWS=false
+MARKETS_SLIDE=false
+NEWS_VIDEO=false

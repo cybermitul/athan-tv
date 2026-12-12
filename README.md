@@ -45,6 +45,10 @@ Audio is deliberately decoupled from the browser. The adhan is played by the OS 
 
 The page also shows the scheduler's actual times: `schedule-athan.sh` saves the Aladhan response it queued the adhan from to `web/timings.json`, tagged with the date and settings, and the page uses that file when it matches today and `config.js`. Only if it is missing or stale (for example in the minutes after midnight, or if the scheduler couldn't reach Aladhan) does the page call Aladhan itself, and it switches back to the shared file as soon as one appears.
 
+## Living-room profile
+
+The same code also drives a 1024×768 touch panel in the living room (`PROFILE=livingroom`): its own page with Home · Week · Lists · Photos tabs, a family calendar read live from Nextcloud by a small local backend, and a per-box choice of which prayers play the adhan. See [docs/LIVINGROOM.md](docs/LIVINGROOM.md).
+
 ## Hardware
 
 Tested on a Lenovo ThinkCentre Tiny with an Intel Core i5 4th gen (Haswell), 8 GB DDR3, and an HDD, connected to a 32" Insignia TV through a DisplayPort-to-HDMI adapter. Almost any x86-64 box with video out will work.
@@ -99,6 +103,7 @@ Edit `/etc/default/athan`, then apply:
 | `NEWS_FEEDS` | `Name\|URL;Name\|URL` list of RSS/Atom feeds |
 | `NEWS_SPEED` | Ticker scroll speed in screen-widths per second (default `0.055`) |
 | `NEWS_LOOP_SECONDS` | If set, each ticker scrolls through all its headlines in this many seconds, overriding `NEWS_SPEED`. Speed stays between 0.025 and 0.08 screen-widths/s for readability, so the actual loop can be longer or shorter. Unset = use `NEWS_SPEED` |
+| `PLAY_ADHAN` | Prayers this box plays the adhan for, e.g. `"Fajr Maghrib"`; default all five, empty = silent |
 | `ALSA_DEVICE` | Audio output (see below) |
 | `SCALE`, `FAJR_SCALE` | mpg123 volume scale, where 32768 = 100%. For example, `FAJR_SCALE=13000` makes Fajr about 40% volume |
 | `FAJR_AUDIO` | Separate Fajr recording, used if the file exists |
@@ -133,6 +138,8 @@ systemctl restart lightdm                # restart the kiosk display
 
 ```
 web/index.html            the dashboard (single file, no build step)
+web/livingroom.html       the living-room touch page (PROFILE=livingroom)
+server/athan-local.py     living-room backend: page + /api/family on 127.0.0.1:8080
 scripts/install.sh        end-to-end installer
 scripts/schedule-athan.sh fetches times, queues at jobs, writes web/timings.json
 scripts/play-adhan.sh     plays the adhan (per-prayer file and volume)
@@ -145,6 +152,7 @@ scripts/fetch-markets.py  Yahoo Finance chart data -> web/markets.json
 server/radicale/          Radicale config, rights and compose file for Unraid
 config/                   Openbox autostart, LightDM autologin, logrotate
 athan.conf.example        template for /etc/default/athan
+athan.livingroom.conf.example  template for /etc/athan-tv/athan.conf (living room)
 docker-compose.yml        nginx:alpine serving web/ on :8080
 docs/                     troubleshooting and media credits
 ```
