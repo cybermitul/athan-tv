@@ -17,7 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-CONF = os.environ.get("ATHAN_CONF", "/etc/default/athan")
+CONF = os.environ.get("ATHAN_CONF") or ("/etc/athan-tv/athan.conf" if os.path.exists("/etc/athan-tv/athan.conf") else "/etc/default/athan")
 OUT = os.environ.get("MARKETS_OUT", "/opt/athan/web/markets.json")
 STATE = os.environ.get("MARKETS_STATE", "/var/lib/athan/markets-state.json")
 # Yahoo answers 429 to some browser user-agents (reported for Linux/macOS Chrome, Safari,

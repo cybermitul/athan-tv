@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-CONF = "/etc/default/athan"
+CONF = os.environ.get("ATHAN_CONF") or ("/etc/athan-tv/athan.conf" if os.path.exists("/etc/athan-tv/athan.conf") else "/etc/default/athan")
 OUT = os.environ.get("NEWS_OUT", "/opt/athan/web/news.json")
 DEFAULT_FEEDS = {
     "bn": "BBC বাংলা|https://feeds.bbci.co.uk/bengali/rss.xml;DW বাংলা|https://rss.dw.com/rdf/rss-ben-all",

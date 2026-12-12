@@ -9,7 +9,10 @@
 # exists and appends it if it does not, so no key is ever defined twice, takes a
 # timestamped mode-600 backup, and prints key names only, never values.
 set -euo pipefail
-CONF=/etc/default/athan
+# Living-room profile keeps its config in /etc/athan-tv/athan.conf; the kitchen box in /etc/default/athan
+# Allowed via passwordless sudo on the boxes: never take paths from the caller's environment there.
+[ -n "${SUDO_USER:-}" ] && unset ATHAN_CONF ATHAN_WEB
+CONF="${ATHAN_CONF:-$( [ -f /etc/athan-tv/athan.conf ] && echo /etc/athan-tv/athan.conf || echo /etc/default/athan)}"
 [ -f "$CONF" ] || { echo "Missing $CONF"; exit 1; }
 [ "$(id -u)" -eq 0 ] || { echo "Run with sudo: sudo $0 KEY=VALUE ..."; exit 1; }
 [ $# -gt 0 ] || { echo "usage: sudo $0 KEY=VALUE [KEY=VALUE ...]"; exit 1; }
@@ -42,7 +45,9 @@ for arg in "$@"; do
     echo "  added   ${key}"
   fi
 done
-chmod 600 "$CONF"
+# /etc/default/athan may hold the CalDAV password; the living-room config holds no secrets and
+# must stay readable by the kiosk user's screen timers.
+if [ "$CONF" = /etc/athan-tv/athan.conf ]; then chmod 644 "$CONF"; else chmod 600 "$CONF"; fi
 
 # A bad value here breaks every script that sources the file, so fail loudly now.
 if ! bash -n "$CONF" 2>/dev/null; then

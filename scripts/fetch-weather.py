@@ -16,7 +16,7 @@ import tempfile
 import time
 import urllib.request
 
-CONF = "/etc/default/athan"
+CONF = os.environ.get("ATHAN_CONF") or ("/etc/athan-tv/athan.conf" if os.path.exists("/etc/athan-tv/athan.conf") else "/etc/default/athan")
 OUT = os.environ.get("WEATHER_OUT", "/opt/athan/web/weather.json")
 UA = "athan-tv/1.0 (home prayer-times display)"   # NWS requires a User-Agent
 

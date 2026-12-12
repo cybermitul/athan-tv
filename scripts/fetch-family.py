@@ -21,11 +21,10 @@ import time
 
 try:
     import caldav
-except ImportError:
-    print("python3-caldav is not installed (apt install python3-caldav)", file=sys.stderr)
-    sys.exit(1)
+except ImportError:                             # reported by main() / the backend, not at import
+    caldav = None
 
-CONF = os.environ.get("ATHAN_CONF", "/etc/default/athan")
+CONF = os.environ.get("ATHAN_CONF") or ("/etc/athan-tv/athan.conf" if os.path.exists("/etc/athan-tv/athan.conf") else "/etc/default/athan")
 OUT = os.environ.get("FAMILY_OUT", "/opt/athan/web/family.json")
 MAX_PER_DAY = 6
 MAX_PER_LIST = 14
@@ -64,16 +63,11 @@ def text(comp, key):
     return str(v).strip() if v is not None else ""
 
 
-def main():
-    conf = read_conf(CONF)
-    url, user, pw = conf.get("CALDAV_URL"), conf.get("CALDAV_USER"), conf.get("CALDAV_PASS")
-    if not (url and user and pw):
-        print("CALDAV_URL / CALDAV_USER / CALDAV_PASS not set in /etc/default/athan -- skipping", file=sys.stderr)
-        return 0
-    days = int(conf.get("FAMILY_DAYS", "7") or 7)
-    want_lists = [s.strip().lower() for s in conf.get("FAMILY_LISTS", "").split(",") if s.strip()]
-
-    client = caldav.DAVClient(url=url, username=user, password=pw, timeout=20, ssl_verify_cert=conf.get("CALDAV_CA") or True)
+def collect(url, user, pw, days=7, want_lists=(), ssl_verify=True):
+    """Read events for `days` days from today and the open to-dos of the wanted lists.
+    Returns the family.json structure. Also used by the living-room backend (athan-local.py)."""
+    want_lists = [s.lower() for s in want_lists]
+    client = caldav.DAVClient(url=url, username=user, password=pw, timeout=20, ssl_verify_cert=ssl_verify)
     collections = caldav.CalendarSet(client=client, url=url).calendars()
 
     today = dt.date.today()
@@ -141,7 +135,22 @@ def main():
         out_days.append({"date": d.isoformat(), "label": label, "sub": d.strftime("%b %-d"),
                          "today": d == today, "total": len(evs), "events": evs[:MAX_PER_DAY]})
 
-    data = {"updated": int(time.time()), "days": out_days, "lists": lists}
+    return {"updated": int(time.time()), "days": out_days, "lists": lists}
+
+
+def main():
+    if caldav is None:
+        print("python3-caldav is not installed (apt install python3-caldav)", file=sys.stderr)
+        return 1
+    conf = read_conf(CONF)
+    url, user, pw = conf.get("CALDAV_URL"), conf.get("CALDAV_USER"), conf.get("CALDAV_PASS")
+    if not (url and user and pw):
+        print(f"CALDAV_URL / CALDAV_USER / CALDAV_PASS not set in {CONF} -- skipping", file=sys.stderr)
+        return 0
+    days = int(conf.get("FAMILY_DAYS", "7") or 7)
+    want_lists = [s.strip() for s in conf.get("FAMILY_LISTS", "").split(",") if s.strip()]
+    data = collect(url, user, pw, days, want_lists, conf.get("CALDAV_CA") or True)
+    out_days, lists = data["days"], data["lists"]
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(OUT), prefix=".family-", suffix=".json")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)

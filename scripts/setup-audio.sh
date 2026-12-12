@@ -7,7 +7,8 @@
 # ALSA_DEVICE, makes it the system default, and play-adhan.sh then plays through it too.
 # Undo:  sudo rm /etc/asound.conf   (play-adhan.sh falls back to ALSA_DEVICE directly)
 set -eu
-CONF=/etc/default/athan
+# Living-room profile keeps its config in /etc/athan-tv/athan.conf; the kitchen box in /etc/default/athan
+CONF="${ATHAN_CONF:-$( [ -f /etc/athan-tv/athan.conf ] && echo /etc/athan-tv/athan.conf || echo /etc/default/athan)}"
 # shellcheck source=/dev/null
 [ -f "$CONF" ] && . "$CONF"
 DEV="${ALSA_DEVICE:-hdmi:CARD=HDMI,DEV=0}"

@@ -4,7 +4,8 @@
 # any adhan jobs it queued earlier instead of doubling them up.
 set -uo pipefail
 
-CONF=/etc/default/athan
+# Living-room profile keeps its config in /etc/athan-tv/athan.conf; the kitchen box in /etc/default/athan
+CONF="${ATHAN_CONF:-$( [ -f /etc/athan-tv/athan.conf ] && echo /etc/athan-tv/athan.conf || echo /etc/default/athan)}"
 # shellcheck source=/dev/null
 [ -f "$CONF" ] && . "$CONF"
 LATITUDE="${LATITUDE:-40.7128}"
@@ -12,6 +13,8 @@ LONGITUDE="${LONGITUDE:--74.0060}"
 METHOD="${METHOD:-2}"
 SCHOOL="${SCHOOL:-0}"
 TUNE="${TUNE:-}"
+# Prayers this box plays the adhan for (the page shows all five either way). Empty = silent box.
+PLAY_ADHAN="${PLAY_ADHAN-Fajr Dhuhr Asr Maghrib Isha}"
 
 PLAYER=/opt/athan/play-adhan.sh
 LOG=/var/log/athan-schedule.log
@@ -62,6 +65,10 @@ log "scheduling for $DATE"
 NOW=$(date +%H:%M)
 for PRAYER in Fajr Dhuhr Asr Maghrib Isha; do
   TIME=$(echo "$JSON" | jq -r ".data.timings.${PRAYER}" | cut -c1-5)   # "05:32 (EDT)" -> "05:32"
+  case " $PLAY_ADHAN " in
+    *" $PRAYER "*) ;;
+    *) log "  $PRAYER ($TIME) adhan off on this box (PLAY_ADHAN)"; continue ;;
+  esac
   if [[ ! "$TIME" > "$NOW" ]]; then
     log "  $PRAYER ($TIME) already passed, skipping"
     continue
