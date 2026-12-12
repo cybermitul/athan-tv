@@ -34,12 +34,12 @@ echo "Profile: $PROFILE (config $CONF)"
 
 step "1/8 Installing packages"
 apt-get update -qq
-COMMON_PKGS="mpg123 alsa-utils curl jq at cron file ca-certificates python3 python3-caldav
+COMMON_PKGS="mpg123 ffmpeg alsa-utils curl jq at cron file ca-certificates python3 python3-caldav
   fonts-noto-core fonts-hosny-amiri fonts-noto-color-emoji"
 if [ "$PROFILE" = kitchen ]; then
   # shellcheck disable=SC2086
   DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
-    xserver-xorg openbox lightdm chromium unclutter ffmpeg $COMMON_PKGS >/dev/null
+    xserver-xorg openbox lightdm chromium unclutter $COMMON_PKGS >/dev/null
 else
   # labwc + Chromium come from the living-room kiosk setup; only the athan parts here
   # shellcheck disable=SC2086
