@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Play the adhan. Usage: play-adhan.sh [Fajr|Dhuhr|Asr|Maghrib|Isha|test]
+# cron and the `at` jobs it queues run with PATH=/usr/bin:/bin; runuser and friends live in /usr/sbin
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 # Living-room profile keeps its config in /etc/athan-tv/athan.conf; the kitchen box in /etc/default/athan
 CONF="${ATHAN_CONF:-$( [ -f /etc/athan-tv/athan.conf ] && echo /etc/athan-tv/athan.conf || echo /etc/default/athan)}"
 # shellcheck source=/dev/null
