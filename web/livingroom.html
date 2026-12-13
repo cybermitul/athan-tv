@@ -421,6 +421,25 @@ document.addEventListener("pointerdown", () => {
 }, true);
 document.addEventListener("contextmenu", e => e.preventDefault());
 
+/* Night wake guard. At night the panel is dark and touch-wake on the box turns it on with the first
+   touch; that touch must not also press whatever is under the finger. So during the night window,
+   the first tap after the screen could have gone dark again (idle for about wakeMinutes) is swallowed. */
+let lastPointer = Date.now(), swallowTap = false;
+function nightNow(){
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+  const off = toMin(CONFIG.screenOffAt || "23:00"), on = toMin(CONFIG.screenOnBy || "06:30");
+  return off > on ? (m >= off || m < on) : (m >= off && m < on);
+}
+document.addEventListener("pointerdown", e => {
+  const idle = Date.now() - lastPointer;
+  lastPointer = Date.now();
+  swallowTap = nightNow() && idle > (Number(CONFIG.wakeMinutes || 3) * 60 - 10) * 1000;
+  if (swallowTap) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+document.addEventListener("click", e => {
+  if (swallowTap) { swallowTap = false; e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+
 function setStatus(msg){ $("status").textContent = msg || ""; }
 
 /* ---------- start ---------- */

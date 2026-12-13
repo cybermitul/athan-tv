@@ -79,7 +79,10 @@ ${CHANS_LINE}
   newsSpeed: ${NEWS_SPEED:-0.055},
   newsLoopSeconds: ${NEWS_LOOP_SECONDS:-null},
   family: ${FAMILY:-true},
-  familyDays: ${LR_CALENDAR_DAYS:-4}
+  familyDays: ${LR_CALENDAR_DAYS:-4},
+  screenOffAt: "${SCREEN_OFF_AT:-23:00}",
+  screenOnBy: "${SCREEN_ON_BY:-06:30}",
+  wakeMinutes: ${SCREEN_WAKE_MINUTES:-3}
 };
 JS
 chmod 644 "$WEB/config.js"
