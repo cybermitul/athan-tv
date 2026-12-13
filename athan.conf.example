@@ -9,6 +9,7 @@ SCHOOL=0            # 0 = standard Asr, 1 = Hanafi Asr
 TUNE=""             # optional per-prayer minute offsets, e.g. "0,2,0,0,0,0,0,0,0"
 
 # ---- Display ----
+THEME=dark                     # dark = dusk photos + dark glass; light = green and white over a bright masjid
 TRANSLATION_LANGS="en"         # any of: en ur bn  (Arabic is always shown).
                                # Fewer languages = bigger text and no rotation.
 TEXT_SCALE_MAX=1.6             # Ayah/Hadith text may grow to this multiple of the base size

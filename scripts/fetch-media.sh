@@ -30,23 +30,24 @@ for f in "${BACKGROUNDS[@]}"; do
 done
 chmod 644 "$DEST"/web/bg/*.jpg 2>/dev/null || true
 
-# Living-room page background: one still photo, cropped to the panel's 1024x768 so the J1900
-# decodes it once at the size it is shown. Kept if it exists, so a family photo can replace it.
-LR_BG="KotaKinabalu_Sabah_CityMosque-08.jpg"
-if [ -s "$DEST/web/bg/livingroom.jpg" ]; then
-  echo "  bg/livingroom.jpg exists, skipping"
+# Bright white masjid for the light theme: full size for the TV (bg/masjid-white.jpg), and cropped
+# to the living-room panel's 1024x768 (bg/livingroom.jpg) so the J1900 decodes it at the size shown.
+# Each is kept if it exists, so a family photo can replace either.
+LIGHT_BG="KotaKinabalu_Sabah_CityMosque-08.jpg"
+if [ -s "$DEST/web/bg/masjid-white.jpg" ]; then
+  echo "  bg/masjid-white.jpg exists, skipping"
+elif curl -fsSL -A "$UA" -o "$DEST/web/bg/masjid-white.jpg" "$BASE/$LIGHT_BG?width=1920" &&
+     file "$DEST/web/bg/masjid-white.jpg" | grep -q JPEG; then
+  chmod 644 "$DEST/web/bg/masjid-white.jpg"
+  echo "  bg/masjid-white.jpg <- $LIGHT_BG"
 else
-  tmp=$(mktemp --suffix=.jpg)
-  if curl -fsSL -A "$UA" -o "$tmp" "$BASE/$LR_BG?width=1920" && file "$tmp" | grep -q JPEG &&
-     ffmpeg -loglevel error -y -i "$tmp" -vf "scale=1024:768:force_original_aspect_ratio=increase,crop=1024:768" \
-       -q:v 3 "$DEST/web/bg/livingroom.jpg"; then
-    chmod 644 "$DEST/web/bg/livingroom.jpg"
-    echo "  bg/livingroom.jpg <- $LR_BG"
-  else
-    echo "  WARN: could not download $LR_BG (the living-room page falls back to plain green-white)"
-    rm -f "$DEST/web/bg/livingroom.jpg"
-  fi
-  rm -f "$tmp"
+  echo "  WARN: could not download $LIGHT_BG (the light theme falls back to plain green-white)"
+  rm -f "$DEST/web/bg/masjid-white.jpg"
+fi
+if [ ! -s "$DEST/web/bg/livingroom.jpg" ] && [ -s "$DEST/web/bg/masjid-white.jpg" ]; then
+  ffmpeg -loglevel error -y -i "$DEST/web/bg/masjid-white.jpg" \
+    -vf "scale=1024:768:force_original_aspect_ratio=increase,crop=1024:768" -q:v 3 "$DEST/web/bg/livingroom.jpg" &&
+    chmod 644 "$DEST/web/bg/livingroom.jpg" && echo "  bg/livingroom.jpg <- cropped from bg/masjid-white.jpg"
 fi
 
 if [ -s "$DEST/adhan.mp3" ]; then

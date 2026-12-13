@@ -227,6 +227,63 @@
 
   footer{display:flex;justify-content:space-between;font-size:.8vw;color:var(--muted)}
   #status{color:#f0a7a7}
+
+  /* ================= light theme (THEME=light): green and white over a bright masjid =================
+     Same layout; only colours change. Matches the living-room page. Off unless config.js sets theme. */
+  body.light{
+    --gold:#b8892b; --accent:#0f6b45; --text:#163a2c; --muted:#5d7268;
+    --glass:rgba(255,255,255,.84); --glass-border:rgba(255,255,255,.75);
+    --green-dk:#0a4a31; --gold-lt:#f3d27a;
+  }
+  html:has(body.light), body.light{background:#e9f3ee}
+  body.light .fallback{background:linear-gradient(180deg,#d9ece2 0%,#f4f9f6 100%)}
+  body.light .shade{background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(233,243,238,.30) 45%,rgba(233,243,238,.70) 100%)}
+  body.light .glass{box-shadow:0 .6vw 2vw rgba(10,74,49,.15)}
+  body.light header{background:linear-gradient(90deg,rgba(10,74,49,.93),rgba(15,107,69,.86));border-radius:1.1vw;
+    padding:1.4vh 1.8vw;color:#fff;box-shadow:0 .6vw 2vw rgba(10,74,49,.25)}
+  body.light .clock,body.light .dates,body.light .weather{text-shadow:none}
+  body.light .weather.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);box-shadow:none}
+  body.light .clock .sec,body.light .clock .ampm{color:rgba(255,255,255,.72)}
+  body.light .hijri-ar,body.light .hijri{color:var(--gold-lt)}
+  body.light .greg{color:rgba(255,255,255,.82)}
+  body.light .wtemp small,body.light .wdetail{color:rgba(255,255,255,.78)}
+  body.light .wdetail .wtext,body.light .wdetail b{color:#fff}
+  body.light .next .label{color:var(--accent)}
+  body.light .next .name{color:var(--green-dk)}
+  body.light .next .cd{color:var(--accent)}
+  body.light .next.soon .cd{color:#c77700}
+  body.light .prow + .prow{box-shadow:0 -1px 0 rgba(15,107,69,.14)}
+  body.light .prow.active{background:var(--accent);border-color:var(--gold);box-shadow:none}
+  body.light .prow.active .pname,body.light .prow.active .ptime,
+  body.light .prow.active .pname .ar,body.light .prow.active .ptime small{color:#fff}
+  body.light .prow.sunrise{opacity:.75}
+  body.light .dots i{background:rgba(15,107,69,.25)}
+  body.light .wday + .wday{box-shadow:0 -1px 0 rgba(15,107,69,.12)}
+  body.light .wday.today{background:rgba(15,107,69,.10)}
+  body.light .ev.allday{background:rgba(184,137,43,.16)}
+  body.light .none{color:rgba(22,58,44,.35)}
+  body.light .box{border-color:var(--accent);background:#fff}
+  body.light .li.high .box{border-color:#d98e04}
+  body.light .li .due.over{color:#c0392b}
+  body.light .langs span{border-color:rgba(15,107,69,.3)}
+  body.light .langs span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  body.light .arabic{color:var(--green-dk);text-shadow:none}
+  body.light .fday{background:rgba(15,107,69,.06)}
+  body.light .fday.today,body.light .fday.today.wet{background:rgba(15,107,69,.12)}
+  body.light .fday.wet{background:rgba(70,140,230,.12)}
+  body.light .fday.wet .frain{color:#2f6fbf}
+  body.light .fbar{background:rgba(0,0,0,.08)}
+  body.light .bitem{border-bottom-color:rgba(15,107,69,.12)}
+  body.light .live{color:var(--text)}
+  body.light .mt{background:rgba(15,107,69,.06)}
+  body.light .mt.up .mchg{color:#16864f}
+  body.light .mt.down .mchg{color:#c0392b}
+  body.light .mstate.closed{background:rgba(0,0,0,.06)}
+  body.light .ticker{background:rgba(10,74,49,.92);border-color:transparent;color:#fff}
+  body.light .nsrc{color:var(--gold-lt)}
+  body.light .nsep{color:var(--gold-lt)}
+  body.light footer{color:var(--muted)}
+  body.light #status{color:#c0392b}
 </style>
 </head>
 <body>
@@ -404,6 +461,12 @@ const DEFAULTS = {
   ]
 };
 const CONFIG = Object.assign({}, DEFAULTS, window.ATHAN_CONFIG || {});
+// THEME=light in the box config: green-and-white look over the bright masjid photo
+// (bg/masjid-white.jpg from fetch-media.sh), instead of the rotating dusk photos.
+if (CONFIG.theme === "light") {
+  document.body.classList.add("light");
+  if (!(window.ATHAN_CONFIG && window.ATHAN_CONFIG.backgrounds)) CONFIG.backgrounds = ["bg/masjid-white.jpg"];
+}
 /* ================================================================ */
 
 const PRAYERS = [
