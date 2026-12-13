@@ -30,6 +30,25 @@ for f in "${BACKGROUNDS[@]}"; do
 done
 chmod 644 "$DEST"/web/bg/*.jpg 2>/dev/null || true
 
+# Living-room page background: one still photo, cropped to the panel's 1024x768 so the J1900
+# decodes it once at the size it is shown. Kept if it exists, so a family photo can replace it.
+LR_BG="KotaKinabalu_Sabah_CityMosque-08.jpg"
+if [ -s "$DEST/web/bg/livingroom.jpg" ]; then
+  echo "  bg/livingroom.jpg exists, skipping"
+else
+  tmp=$(mktemp --suffix=.jpg)
+  if curl -fsSL -A "$UA" -o "$tmp" "$BASE/$LR_BG?width=1920" && file "$tmp" | grep -q JPEG &&
+     ffmpeg -loglevel error -y -i "$tmp" -vf "scale=1024:768:force_original_aspect_ratio=increase,crop=1024:768" \
+       -q:v 3 "$DEST/web/bg/livingroom.jpg"; then
+    chmod 644 "$DEST/web/bg/livingroom.jpg"
+    echo "  bg/livingroom.jpg <- $LR_BG"
+  else
+    echo "  WARN: could not download $LR_BG (the living-room page falls back to plain green-white)"
+    rm -f "$DEST/web/bg/livingroom.jpg"
+  fi
+  rm -f "$tmp"
+fi
+
 if [ -s "$DEST/adhan.mp3" ]; then
   echo "  adhan.mp3 exists, skipping"
 else

@@ -9,6 +9,7 @@ Media is **not** stored in this repository. `scripts/fetch-media.sh` downloads i
 | bg/3.jpg | [Kherua Mosque.jpg](https://commons.wikimedia.org/wiki/File:Kherua_Mosque.jpg) | CC BY-SA 4.0 |
 | bg/4.jpg | [Sunsets of Umm al-Fahm6.JPG](https://commons.wikimedia.org/wiki/File:Sunsets_of_Umm_al-Fahm6.JPG) | see file page |
 | bg/5.jpg | [Sri Lanka Colombo Grand Mosque Landscape.jpg](https://commons.wikimedia.org/wiki/File:Sri_Lanka_Colombo_Grand_Mosque_Landscape.jpg) | CC BY-SA 4.0 |
+| bg/livingroom.jpg | [KotaKinabalu Sabah CityMosque-08.jpg](https://commons.wikimedia.org/wiki/File:KotaKinabalu_Sabah_CityMosque-08.jpg) by CEphoto, Uwe Aranas (cropped to 1024×768) | CC BY-SA 3.0 |
 | adhan.mp3 | [Beautiful adhan.ogg](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg) (converted to MP3) | CC0 |
 
 News headlines are fetched at runtime from each publisher's public RSS feed and shown with the source name; article text is not copied.

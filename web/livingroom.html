@@ -5,36 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Athan · Living Room</title>
 <!-- Living-room profile of athan-tv: 1024x768 touch panel on a Celeron J1900.
-     Kept light on purpose: no backdrop blur, no background photos, one CSS-transform ticker. -->
+     Kept light on purpose: one still background photo, no backdrop blur, one CSS-transform ticker. -->
 <style>
+  /* Light green-and-white theme over one still masjid photo (bg/livingroom.jpg, from fetch-media.sh).
+     Translucent white cards, no backdrop blur: the J1900 paints this once and keeps it. */
   :root{
-    --bg:#0d1420; --panel:#152033; --panel2:#1b2940; --line:#26364f;
-    --text:#eef2f8; --muted:#93a3ba; --gold:#e7c46a; --green:#5fd39a; --red:#ff7a6b; --amber:#ffb547;
+    --green:#0f6b45; --green-dk:#0a4a31; --green-lt:#e3f1e9; --gold:#b8892b; --gold-lt:#f3d27a;
+    --text:#163a2c; --muted:#5d7268; --line:rgba(15,107,69,.16);
+    --card:rgba(255,255,255,.84); --red:#c0392b; --amber:#c77700;
     --touch:56px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+  html,body{width:100%;height:100%;overflow:hidden;color:var(--text);
     font-family:"Noto Sans","DejaVu Sans",sans-serif;-webkit-user-select:none;user-select:none;
     -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  body{background-color:#e9f3ee;
+       background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(233,243,238,.45) 60%,rgba(233,243,238,.75)),
+                        url("bg/livingroom.jpg");
+       background-position:center,center 40%;background-size:cover,cover;background-repeat:no-repeat}
   .ar{font-family:"Amiri","Noto Naskh Arabic","Noto Sans Arabic",serif}
   .app{display:grid;grid-template-rows:118px 1fr 64px 48px;height:100vh}
 
-  /* top bar */
+  /* top bar: deep green band */
   .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:10px 18px;
-    background:var(--panel);border-bottom:1px solid var(--line)}
+    background:linear-gradient(90deg,rgba(10,74,49,.92),rgba(15,107,69,.86));color:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,.15)}
   .clock{font-size:66px;font-weight:700;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-  .clock small{font-size:24px;font-weight:600;color:var(--muted);margin-left:6px}
+  .clock small{font-size:24px;font-weight:600;color:rgba(255,255,255,.75);margin-left:6px}
   .dates{line-height:1.3;min-width:0}
   .greg{font-size:22px;font-weight:600}
-  .hijri{font-size:18px;color:var(--muted)}
-  .hijri .ar{font-size:21px;color:var(--gold);margin-left:10px;unicode-bidi:isolate}
-  .next{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 16px;text-align:right;min-width:250px}
+  .hijri{font-size:18px;color:rgba(255,255,255,.82)}
+  .hijri .ar{font-size:21px;color:var(--gold-lt);margin-left:10px;unicode-bidi:isolate}
+  .next{background:#fff;border-radius:14px;padding:8px 16px;text-align:right;min-width:250px;color:var(--text);
+    box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .next .lbl{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  .next .nm{font-size:26px;font-weight:700}
+  .next .nm{font-size:26px;font-weight:700;color:var(--green-dk)}
   .next .nm .ar{font-size:22px;color:var(--gold);margin-left:8px;font-weight:400}
-  .next .cd{font-size:32px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+  .next .cd{font-size:32px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
   .next.soon .cd{color:var(--amber)}
-  .ramadan{display:none;font-size:16px;color:var(--green);margin-top:2px}
+  .ramadan{display:none;font-size:16px;color:var(--gold-lt);margin-top:2px}
   body.is-ramadan .ramadan{display:block}
 
   /* main area: one view per tab */
@@ -44,10 +53,11 @@
 
   /* Home */
   .home{display:grid;grid-template-columns:400px 1fr;gap:16px;height:100%}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .card h2{font-size:16px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;
-    padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-  .badge{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:999px;background:#3a2a1a;color:var(--amber)}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(10,74,49,.12)}
+  .card h2{font-size:15px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;
+    padding:10px 16px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .badge{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:999px;background:#fff1d6;color:var(--amber)}
   .badge.hidden{display:none}
   .plist{flex:1;display:flex;flex-direction:column}
   .prow{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);min-height:var(--touch)}
@@ -57,8 +67,8 @@
   .prow .pt{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
   .prow .pt small{font-size:16px;color:var(--muted);margin-left:4px;font-weight:600}
   .prow.info .pn,.prow.info .pt{color:var(--muted);font-weight:500}
-  .prow.active{background:linear-gradient(90deg,rgba(231,196,106,.22),rgba(231,196,106,.06));box-shadow:inset 5px 0 0 var(--gold)}
-  .prow.active .pn,.prow.active .pt{color:var(--gold)}
+  .prow.active{background:var(--green);box-shadow:inset 6px 0 0 var(--gold)}
+  .prow.active .pn,.prow.active .pt,.prow.active .pn .ar,.prow.active .pt small{color:#fff}
   .method{font-size:12px;color:var(--muted);padding:6px 16px;border-top:1px solid var(--line)}
 
   .cal{flex:1;overflow:hidden;display:flex;flex-direction:column}
@@ -66,7 +76,7 @@
   .cday:last-child{border-bottom:0}
   .cday .dl{font-size:19px;font-weight:700;margin-bottom:3px}
   .cday .dl small{font-size:15px;color:var(--muted);font-weight:500;margin-left:8px}
-  .cday.today .dl{color:var(--gold)}
+  .cday.today .dl{color:var(--green)}
   .ev{font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ev .t{display:inline-block;min-width:104px;margin-right:6px;color:var(--muted);font-variant-numeric:tabular-nums}
   .ev.allday .t{color:var(--green)}
@@ -76,11 +86,11 @@
 
   /* Week */
   .week{height:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-  .wday{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
-  .wday.today{border-color:var(--gold)}
-  .wday .dl{font-size:17px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:6px}
+  .wday{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:12px;padding:8px;overflow:hidden;box-shadow:0 2px 8px rgba(10,74,49,.10)}
+  .wday.today{border:2px solid var(--green)}
+  .wday .dl{font-size:17px;font-weight:700;border-bottom:2px solid var(--line);padding-bottom:5px;margin-bottom:6px}
   .wday .dl small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-  .wday.today .dl{color:var(--gold)}
+  .wday.today .dl{color:var(--green)}
   .wev{font-size:15px;line-height:1.3;margin-bottom:7px;overflow-wrap:anywhere}
   .wev .t{display:block;font-size:13px;color:var(--muted)}
   .wev.allday{color:var(--green)}
@@ -89,39 +99,41 @@
   .lists{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .litem{display:flex;align-items:center;gap:12px;min-height:var(--touch);padding:6px 16px;border-bottom:1px solid var(--line);font-size:21px}
   .litem:last-child{border-bottom:0}
-  .litem .box{width:26px;height:26px;border:2px solid var(--muted);border-radius:7px;flex:none}
+  .litem .box{width:26px;height:26px;border:2px solid var(--green);border-radius:7px;flex:none;background:#fff}
   .litem .due{margin-left:auto;font-size:14px;color:var(--muted)}
   .litem.high .box{border-color:var(--red)}
   .litem .due.over{color:var(--red)}
 
-  /* Photos */
-  .photos{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:22px;line-height:1.6}
+  /* Photos: let the masjid show */
+  .photos{height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
+  .photos span{background:rgba(255,255,255,.88);color:var(--green-dk);font-size:18px;padding:10px 18px;border-radius:12px}
 
   /* weather + alert strip */
-  .wx{display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--panel);border-top:1px solid var(--line);overflow:hidden}
+  .wx{display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(255,255,255,.92);border-top:1px solid var(--line);overflow:hidden}
   .wx .wi{font-size:34px;line-height:1}
-  .wx .wt{font-size:30px;font-weight:700}
+  .wx .wt{font-size:30px;font-weight:700;color:var(--green-dk)}
   .wx .wd{font-size:16px;color:var(--muted);line-height:1.3;white-space:nowrap}
   .wx .wd b{color:var(--text);font-weight:600}
-  .alert{margin-left:auto;max-width:430px;font-size:16px;padding:7px 12px;border-radius:10px;background:#1f3348;color:var(--text);
+  .alert{margin-left:auto;max-width:430px;font-size:16px;padding:7px 12px;border-radius:10px;background:var(--green-lt);color:var(--text);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .alert.moderate{background:#4a3612}
-  .alert.severe{background:#5a1f1f}
+  .alert.moderate{background:#fff1d6}
+  .alert.severe{background:#fde2e0;color:#7a1c12}
   .alert.hidden{display:none}
 
   /* tabs + ticker share the bottom row */
-  .bottom{display:grid;grid-template-columns:auto 1fr;background:#0a0f18;border-top:1px solid var(--line)}
+  .bottom{display:grid;grid-template-columns:auto 1fr;background:var(--green-dk);color:#fff}
   .tabs{display:flex}
-  .tab{min-width:104px;min-height:48px;padding:0 14px;border:0;border-right:1px solid var(--line);background:transparent;
-    color:var(--muted);font:600 18px/48px "Noto Sans",sans-serif;cursor:pointer}
-  .tab.on{color:var(--bg);background:var(--gold)}
+  .tab{min-width:104px;min-height:48px;padding:0 14px;border:0;border-right:1px solid rgba(255,255,255,.15);background:transparent;
+    color:rgba(255,255,255,.85);font:600 18px/48px "Noto Sans",sans-serif;cursor:pointer}
+  .tab.on{color:var(--green-dk);background:#fff}
   .ticker{position:relative;overflow:hidden;white-space:nowrap}
   .track{position:absolute;top:0;left:0;height:48px;line-height:48px;font-size:19px;will-change:transform}
   .nitem{margin:0 6px}
-  .nsrc{font-size:13px;color:var(--muted);margin-left:8px}
-  .nsep{color:var(--gold);margin:0 14px;font-size:12px}
+  .nsrc{font-size:13px;color:rgba(255,255,255,.65);margin-left:8px}
+  .nsep{color:var(--gold-lt);margin:0 14px;font-size:12px}
   @keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .status{position:absolute;right:18px;bottom:8px;font-size:13px;color:var(--amber)}
+  .status{position:absolute;right:18px;bottom:8px;font-size:13px;color:var(--amber);background:rgba(255,255,255,.9);padding:2px 8px;border-radius:8px}
+  .status:empty{display:none}
 </style>
 </head>
 <body>
@@ -156,7 +168,7 @@
     </section>
     <section class="view" id="view-week"><div class="week" id="week"></div></section>
     <section class="view" id="view-lists"><div class="lists" id="lists"></div></section>
-    <section class="view" id="view-photos"><div class="photos">Photo slideshow is coming soon.<br>(Immich “Living Room” album)</div></section>
+    <section class="view" id="view-photos"><div class="photos"><span>Photo slideshow coming soon (Immich “Living Room” album)</span></div></section>
     <div class="status" id="status"></div>
   </main>
 
