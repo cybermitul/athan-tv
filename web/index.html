@@ -55,13 +55,15 @@
   @keyframes pulse{50%{opacity:.5}}
 
   .plist{flex:1;display:flex;flex-direction:column;padding:.8vh .5vw;min-height:0}
-  .prow{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 1.2vw;border-radius:.8vw;border:2px solid transparent;transition:background .6s,border-color .6s}
+  .prow{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 1.2vw;border-radius:.8vw;border:2px solid transparent;transition:background .6s,border-color .6s}
   .prow + .prow{border-top-color:transparent;box-shadow:0 -1px 0 rgba(255,255,255,.07)}
   .pname{font-size:1.75vw;font-weight:600;line-height:1.15;display:flex;align-items:baseline;gap:.8vw;white-space:nowrap}
   /* Arabic beside the English name, as in the Next Prayer box: stacked, six rows overflowed
      the list at 1080p, clipping Isha and pushing each Arabic name into the row below. */
+  /* min(...vh) and line-height:1: with the weather alert bar up, six rows at 2.4vw overflowed the
+     list on a 1360x768 TV and clipped Isha; the height cap only bites on short screens. */
   .pname .ar{font-family:var(--ar);font-weight:400;font-size:1.4vw;color:var(--muted);line-height:1}
-  .ptime{font-size:2.4vw;font-weight:700;font-variant-numeric:tabular-nums}
+  .ptime{font-size:min(2.4vw,4.1vh);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
   .ptime small{font-size:.48em;color:var(--muted);margin-left:.3vw;font-weight:600}
   .prow.sunrise{opacity:.62}
   .prow.sunrise .pname,.prow.sunrise .ptime{font-weight:500}
@@ -131,7 +133,7 @@
   .fday.today .fdow{color:var(--accent)}
   .fmd{font-size:1.15vw;color:var(--muted)}
   .ficon{font-family:'Noto Color Emoji',sans-serif;font-size:5vw;line-height:1}
-  .ftext{font-size:1.1vw;color:var(--muted);line-height:1.25;min-height:2.6em;display:flex;align-items:center}
+  .ftext{font-size:1.3vw;font-weight:600;color:var(--muted);line-height:1.25;min-height:2.6em;display:flex;align-items:center}
   .ftemp{font-size:2.6vw;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
   .ftemp small{display:block;font-size:.62em;color:var(--muted);font-weight:500;margin-top:.6vh}
   .fbar{position:relative;width:70%;height:.6vh;border-radius:.3vh;background:rgba(255,255,255,.1)}
@@ -231,13 +233,14 @@
   /* ================= light theme (THEME=light): green and white over a bright masjid =================
      Same layout; only colours change. Matches the living-room page. Off unless config.js sets theme. */
   body.light{
-    --gold:#b8892b; --accent:#0f6b45; --text:#163a2c; --muted:#5d7268;
-    --glass:rgba(255,255,255,.84); --glass-border:rgba(255,255,255,.75);
+    --gold:#b8892b; --accent:#0f6b45; --text:#163a2c; --muted:#46594f;
+    /* panels are a soft grey-green, not pure white: pure white glared on the kitchen TV */
+    --glass:rgba(222,232,226,.88); --glass-border:rgba(255,255,255,.45);
     --green-dk:#0a4a31; --gold-lt:#f3d27a;
   }
-  html:has(body.light), body.light{background:#e9f3ee}
+  html:has(body.light), body.light{background:#dbe7e0}
   body.light .fallback{background:linear-gradient(180deg,#d9ece2 0%,#f4f9f6 100%)}
-  body.light .shade{background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(233,243,238,.30) 45%,rgba(233,243,238,.70) 100%)}
+  body.light .shade{background:linear-gradient(180deg,rgba(12,44,31,.08) 0%,rgba(12,44,31,.14) 45%,rgba(12,44,31,.22) 100%)}  /* tones the bright photo down */
   body.light .glass{box-shadow:0 .6vw 2vw rgba(10,74,49,.15)}
   body.light header{background:linear-gradient(90deg,rgba(10,74,49,.93),rgba(15,107,69,.86));border-radius:1.1vw;
     padding:1.4vh 1.8vw;color:#fff;box-shadow:0 .6vw 2vw rgba(10,74,49,.25)}
@@ -262,16 +265,19 @@
   body.light .wday.today{background:rgba(15,107,69,.10)}
   body.light .ev.allday{background:rgba(184,137,43,.16)}
   body.light .none{color:rgba(22,58,44,.35)}
-  body.light .box{border-color:var(--accent);background:#fff}
+  body.light .box{border-color:var(--accent);background:#eef3f0}
   body.light .li.high .box{border-color:#d98e04}
   body.light .li .due.over{color:#c0392b}
   body.light .langs span{border-color:rgba(15,107,69,.3)}
   body.light .langs span.on{background:var(--accent);border-color:var(--accent);color:#fff}
   body.light .arabic{color:var(--green-dk);text-shadow:none}
-  body.light .fday{background:rgba(15,107,69,.06)}
-  body.light .fday.today,body.light .fday.today.wet{background:rgba(15,107,69,.12)}
-  body.light .fday.wet{background:rgba(70,140,230,.12)}
-  body.light .fday.wet .frain{color:#2f6fbf}
+  body.light .fday{background:rgba(15,107,69,.10)}
+  body.light .fday.today,body.light .fday.today.wet{background:rgba(15,107,69,.18)}
+  body.light .fday.wet{background:rgba(70,140,230,.18)}
+  body.light .fday.wet .frain{color:#1f5ea8}
+  /* The weather emoji are mostly white (clouds), invisible on a light card: outline + shadow them */
+  body.light .ficon{filter:drop-shadow(0 0 1px rgba(10,58,40,.85)) drop-shadow(0 0 1px rgba(10,58,40,.6)) drop-shadow(0 .4vh .5vh rgba(10,58,40,.35))}
+  body.light .ftext{color:var(--text)}
   body.light .fbar{background:rgba(0,0,0,.08)}
   body.light .bitem{border-bottom-color:rgba(15,107,69,.12)}
   body.light .live{color:var(--text)}

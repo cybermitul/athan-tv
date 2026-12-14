@@ -93,7 +93,7 @@ Edit `/etc/default/athan`, then apply:
 | `FAMILY`, `CALDAV_URL`, `CALDAV_USER`, `CALDAV_PASS` | Family calendar and lists slides; see [docs/FAMILY.md](docs/FAMILY.md) |
 | `FAMILY_DAYS`, `FAMILY_LISTS` | Days of calendar to show; which reminder lists, in order |
 | `WEATHER` | `true`/`false` for the weather block and alert bar |
-| `FORECAST` | `true`/`false` for the 7-day forecast slide |
+| `FORECAST`, `FORECAST_SECONDS` | `true`/`false` for the 7-day forecast slide; how long it stays up (default 45 s) |
 | `BREAKING_NEWS`, `BREAKING_SECONDS`, `BREAKING_COUNT`, `TOP_NEWS_FEEDS` | Breaking News slide on/off, how long it stays up, how many headlines, and its feeds |
 | `NEWS_VIDEO`, `NEWS_VIDEO_MUTED` | Live news video slide (off by default, replaced by Breaking News); keep it silent (captions on) |
 | `MARKETS_SLIDE`, `MARKETS` | Markets slide on/off; `Label\|SYMBOL;...` list of Yahoo Finance symbols (up to 8) |
