@@ -51,7 +51,7 @@ The same code also drives a 1024×768 touch panel in the living room (`PROFILE=l
 
 ## Hardware
 
-Tested on a Lenovo ThinkCentre Tiny with an Intel Core i5 4th gen (Haswell), 8 GB DDR3, and an HDD, connected to a 32" Insignia TV through a DisplayPort-to-HDMI adapter. Almost any x86-64 box with video out will work.
+Runs on a Dell OptiPlex 9020M micro (Core i3-4150T, 12 GB DDR3L, SATA SSD) on HDMI to a 32" Insignia TV, with a USB Wi-Fi dongle (MediaTek MT7601U, in-kernel driver). It previously ran on a Lenovo ThinkCentre Tiny and an i5 OptiPlex 9020M; the installed SSD moves between machines like these without reinstalling (see [Troubleshooting](docs/TROUBLESHOOTING.md#moving-the-ssd-to-another-pc)). Almost any x86-64 box with video out will work.
 
 ## Install
 

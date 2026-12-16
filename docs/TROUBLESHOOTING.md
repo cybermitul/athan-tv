@@ -118,3 +118,13 @@ curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0" \
 ```
 If that curl prints 429 too, the IP is temporarily throttled: wait an hour. The slide
 simply stays hidden until data arrives.
+
+## Page text looks bigger, plainer and clipped after a reboot
+The page's fonts (Inter, Amiri Quran) come from Google Fonts and are requested once. If Chromium opens the page before the network is up, it keeps the system fallback fonts, which are larger and can clip the Ayah. The Openbox autostart now waits up to 2 minutes for `fonts.googleapis.com` before launching; on an older install, re-run `install.sh` or copy `config/openbox-autostart` to `~/.config/openbox/autostart`. To fix it right away: `pkill -x chromium` (it relaunches in 5 s).
+
+## Moving the SSD to another PC
+Debian needs no reinstall on a similar x86-64 box. Check:
+- **Boot mode must match the install.** A Legacy (BIOS/MBR) install has root on `/dev/sda1`; a UEFI install has a small EFI partition first. "No bootable devices found" on a Dell usually means the mode is wrong: set *Boot Sequence → Legacy* and tick *Advanced Boot Options → Enable Legacy Option ROMs* (Secure Boot off), or UEFI for a UEFI install. Set *SATA Operation* to AHCI.
+- **Network interface names follow the hardware.** A built-in card keeps its `wlp2s0`-style name only if the new PC has the same card in the same slot; a USB dongle is `wlx<mac>`. Add an `iface` stanza for the new name in `/etc/network/interfaces` (use `allow-hotplug` for USB) and give its MAC address a fixed IP on the router.
+- **HDMI audio:** keep the TV on the same port type so `ALSA_DEVICE` stays valid; check with `grep -H monitor_name /proc/asound/card*/eld*`.
+- **If the BIOS clock was reset**, set it in setup; NTP corrects it once online.
