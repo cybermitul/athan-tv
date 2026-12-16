@@ -18,6 +18,10 @@ rm -rf "$HOME/.cache/chromium"
 (
   # Wait (up to 2 min) for the nginx container before opening the page
   for _ in $(seq 1 60); do curl -fs -o /dev/null http://localhost:8080 && break; sleep 2; done
+  # ...and (up to 2 min) for the internet: the page's fonts come from Google Fonts and are
+  # only requested once, so opening it before Wi-Fi is up (a USB dongle takes longer) leaves
+  # fallback fonts that are bigger and clip the Ayah until the next restart.
+  for _ in $(seq 1 60); do curl -s -m 3 -o /dev/null https://fonts.googleapis.com/ && break; sleep 2; done
   # Relaunch Chromium if it ever exits
   while true; do
     chromium --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble \
