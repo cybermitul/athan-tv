@@ -47,7 +47,7 @@ The page also shows the scheduler's actual times: `schedule-athan.sh` saves the 
 
 ## Living-room profile
 
-The same code also drives a 1024×768 touch panel in the living room (`PROFILE=livingroom`): its own page with Home · Week · Lists · Photos tabs, a family calendar read live from Nextcloud by a small local backend, and a per-box choice of which prayers play the adhan. See [docs/LIVINGROOM.md](docs/LIVINGROOM.md).
+The same code also drives a 1024×768 touch panel in the living room (`PROFILE=livingroom`): its own page with Home · Ramadan · Week · Lists · Photos tabs (Ramadan: Sehri and Iftar for the whole month), a US breaking-news ticker, a family calendar read live from Nextcloud by a small local backend, and a per-box choice of which prayers play the adhan. See [docs/LIVINGROOM.md](docs/LIVINGROOM.md).
 
 ## Hardware
 

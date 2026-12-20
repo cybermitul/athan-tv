@@ -7,28 +7,28 @@
 <!-- Living-room profile of athan-tv: 1024x768 touch panel on a Celeron J1900.
      Kept light on purpose: one still background photo, no backdrop blur, one CSS-transform ticker. -->
 <style>
-  /* Light green-and-white theme over one still masjid photo (bg/livingroom.jpg, from fetch-media.sh).
+  /* Soft blue-and-white theme over one still masjid photo (bg/livingroom.jpg, from fetch-media.sh).
      Translucent white cards, no backdrop blur: the J1900 paints this once and keeps it. */
   :root{
-    --green:#0f6b45; --green-dk:#0a4a31; --green-lt:#e3f1e9; --gold:#b8892b; --gold-lt:#f3d27a;
-    --text:#163a2c; --muted:#5d7268; --line:rgba(15,107,69,.16);
-    --card:rgba(255,255,255,.84); --red:#c0392b; --amber:#c77700;
+    --blue:#2f6596; --blue-dk:#1e4466; --blue-lt:#e4eef7; --gold:#b8892b; --gold-lt:#f3d27a;
+    --text:#1b3148; --muted:#5d7085; --line:rgba(47,101,150,.16);
+    --card:rgba(255,255,255,.86); --red:#c0392b; --amber:#c77700;
     --touch:56px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:100%;height:100%;overflow:hidden;color:var(--text);
     font-family:"Noto Sans","DejaVu Sans",sans-serif;-webkit-user-select:none;user-select:none;
     -webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  body{background-color:#e9f3ee;
-       background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(233,243,238,.45) 60%,rgba(233,243,238,.75)),
+  body{background-color:#e8f0f8;
+       background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(232,240,248,.45) 60%,rgba(232,240,248,.75)),
                         url("bg/livingroom.jpg");
        background-position:center,center 40%;background-size:cover,cover;background-repeat:no-repeat}
   .ar{font-family:"Amiri","Noto Naskh Arabic","Noto Sans Arabic",serif}
-  .app{display:grid;grid-template-rows:118px 1fr 64px 48px;height:100vh}
+  .app{display:grid;grid-template-rows:112px 1fr 60px 42px 52px;height:100vh}
 
-  /* top bar: deep green band */
+  /* top bar: deep blue band */
   .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:10px 18px;
-    background:linear-gradient(90deg,rgba(10,74,49,.92),rgba(15,107,69,.86));color:#fff;
+    background:linear-gradient(90deg,rgba(30,68,102,.92),rgba(47,101,150,.86));color:#fff;
     box-shadow:0 2px 10px rgba(0,0,0,.15)}
   .clock{font-size:66px;font-weight:700;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
   .clock small{font-size:24px;font-weight:600;color:rgba(255,255,255,.75);margin-left:6px}
@@ -39,9 +39,9 @@
   .next{background:#fff;border-radius:14px;padding:8px 16px;text-align:right;min-width:250px;color:var(--text);
     box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .next .lbl{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  .next .nm{font-size:26px;font-weight:700;color:var(--green-dk)}
+  .next .nm{font-size:26px;font-weight:700;color:var(--blue-dk)}
   .next .nm .ar{font-size:22px;color:var(--gold);margin-left:8px;font-weight:400}
-  .next .cd{font-size:32px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+  .next .cd{font-size:32px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.1}
   .next.soon .cd{color:var(--amber)}
   .ramadan{display:none;font-size:16px;color:var(--gold-lt);margin-top:2px}
   body.is-ramadan .ramadan{display:block}
@@ -54,8 +54,8 @@
   /* Home */
   .home{display:grid;grid-template-columns:400px 1fr;gap:16px;height:100%}
   .card{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:14px;overflow:hidden;
-    display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(10,74,49,.12)}
-  .card h2{font-size:15px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;
+    display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(30,68,102,.12)}
+  .card h2{font-size:15px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;
     padding:10px 16px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:center}
   .badge{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:999px;background:#fff1d6;color:var(--amber)}
   .badge.hidden{display:none}
@@ -67,7 +67,7 @@
   .prow .pt{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
   .prow .pt small{font-size:16px;color:var(--muted);margin-left:4px;font-weight:600}
   .prow.info .pn,.prow.info .pt{color:var(--muted);font-weight:500}
-  .prow.active{background:var(--green);box-shadow:inset 6px 0 0 var(--gold)}
+  .prow.active{background:var(--blue);box-shadow:inset 6px 0 0 var(--gold)}
   .prow.active .pn,.prow.active .pt,.prow.active .pn .ar,.prow.active .pt small{color:#fff}
   .method{font-size:12px;color:var(--muted);padding:6px 16px;border-top:1px solid var(--line)}
 
@@ -76,62 +76,110 @@
   .cday:last-child{border-bottom:0}
   .cday .dl{font-size:19px;font-weight:700;margin-bottom:3px}
   .cday .dl small{font-size:15px;color:var(--muted);font-weight:500;margin-left:8px}
-  .cday.today .dl{color:var(--green)}
+  .cday.today .dl{color:var(--blue)}
   .ev{font-size:19px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ev .t{display:inline-block;min-width:104px;margin-right:6px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .ev.allday .t{color:var(--green)}
+  .ev.allday .t{color:var(--blue)}
   .none{font-size:17px;color:var(--muted)}
   .more{font-size:15px;color:var(--muted)}
   .empty{padding:24px 16px;font-size:19px;color:var(--muted);line-height:1.5}
 
   /* Week */
   .week{height:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-  .wday{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:12px;padding:8px;overflow:hidden;box-shadow:0 2px 8px rgba(10,74,49,.10)}
-  .wday.today{border:2px solid var(--green)}
+  .wday{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:12px;padding:8px;overflow:hidden;box-shadow:0 2px 8px rgba(30,68,102,.10)}
+  .wday.today{border:2px solid var(--blue)}
   .wday .dl{font-size:17px;font-weight:700;border-bottom:2px solid var(--line);padding-bottom:5px;margin-bottom:6px}
   .wday .dl small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-  .wday.today .dl{color:var(--green)}
+  .wday.today .dl{color:var(--blue)}
   .wev{font-size:15px;line-height:1.3;margin-bottom:7px;overflow-wrap:anywhere}
   .wev .t{display:block;font-size:13px;color:var(--muted)}
-  .wev.allday{color:var(--green)}
+  .wev.allday{color:var(--blue)}
 
   /* Lists */
   .lists{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .litem{display:flex;align-items:center;gap:12px;min-height:var(--touch);padding:6px 16px;border-bottom:1px solid var(--line);font-size:21px}
   .litem:last-child{border-bottom:0}
-  .litem .box{width:26px;height:26px;border:2px solid var(--green);border-radius:7px;flex:none;background:#fff}
+  .litem .box{width:26px;height:26px;border:2px solid var(--blue);border-radius:7px;flex:none;background:#fff}
   .litem .due{margin-left:auto;font-size:14px;color:var(--muted)}
   .litem.high .box{border-color:var(--red)}
   .litem .due.over{color:var(--red)}
 
   /* Photos: let the masjid show */
   .photos{height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
-  .photos span{background:rgba(255,255,255,.88);color:var(--green-dk);font-size:18px;padding:10px 18px;border-radius:12px}
+  .photos span{background:rgba(255,255,255,.88);color:var(--blue-dk);font-size:18px;padding:10px 18px;border-radius:12px}
 
-  /* weather + alert strip */
+  /* Ramadan: Sehri on the left, Iftar on the right, the month's timetable below in the same order */
+  .rmd{height:100%;display:grid;grid-template-rows:auto 1fr;gap:12px}
+  .rtop{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+  .rcard{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:12px 20px;box-shadow:0 2px 10px rgba(30,68,102,.12)}
+  .rcard.iftar{text-align:right}
+  .rcard .rl{font-size:16px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
+  .rcard .rl .ar{font-size:20px;color:var(--gold);letter-spacing:0;text-transform:none;font-weight:400;margin:0 8px}
+  .rcard .rt{font-size:54px;font-weight:700;color:var(--blue-dk);line-height:1.05;font-variant-numeric:tabular-nums}
+  .rcard .rt small{font-size:22px;color:var(--muted);margin-left:6px;font-weight:600}
+  .rcard .rc{font-size:20px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:28px}
+  .rcard .rc b{color:var(--blue);font-weight:700}
+  .rcard.now{background:var(--blue);border-color:var(--blue)}
+  .rcard.now .rl,.rcard.now .rt,.rcard.now .rt small,.rcard.now .rc,.rcard.now .rc b{color:#fff}
+  .rmid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:170px;text-align:center;
+    background:rgba(255,255,255,.7);border-radius:14px;padding:8px 12px}
+  .rmid .moon{font-size:34px;line-height:1}
+  .rmid .rd{font-size:22px;font-weight:700;color:var(--blue-dk)}
+  .rmid .rs{font-size:15px;color:var(--muted)}
+  .rtable{display:flex;flex-direction:column;min-height:0}
+  .rhead,.rrow{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;padding:0 20px}
+  .rhead{font-size:14px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;padding-top:9px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+  .rhead :nth-child(2),.rrow .rdate{text-align:center}
+  .rhead :nth-child(3),.rrow .rift{text-align:right}
+  .rbody{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .rrow{min-height:46px;border-bottom:1px solid var(--line);font-size:21px;font-variant-numeric:tabular-nums}
+  .rrow:last-child{border-bottom:0}
+  .rrow .rsehri,.rrow .rift{font-weight:700}
+  .rrow .rdate{font-size:18px}
+  .rrow .rdate b{color:var(--blue);margin-right:8px}
+  .rrow small{font-size:14px;color:var(--muted);margin-left:3px;font-weight:600}
+  .rrow.past{color:var(--muted)}
+  .rrow.past .rsehri,.rrow.past .rift{font-weight:500}
+  .rrow.today{background:var(--blue);color:#fff;box-shadow:inset 6px 0 0 var(--gold)}
+  .rrow.today .rdate b,.rrow.today small{color:#fff}
+  .rnote{font-size:12px;color:var(--muted);padding:6px 20px;border-top:1px solid var(--line)}
+
+  /* weather + sunset + alert strip */
   .wx{display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(255,255,255,.92);border-top:1px solid var(--line);overflow:hidden}
   .wx .wi{font-size:34px;line-height:1}
-  .wx .wt{font-size:30px;font-weight:700;color:var(--green-dk)}
+  .wx .wt{font-size:30px;font-weight:700;color:var(--blue-dk)}
   .wx .wd{font-size:16px;color:var(--muted);line-height:1.3;white-space:nowrap}
   .wx .wd b{color:var(--text);font-weight:600}
-  .alert{margin-left:auto;max-width:430px;font-size:16px;padding:7px 12px;border-radius:10px;background:var(--green-lt);color:var(--text);
+  .sun{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:12px;background:var(--blue-lt);white-space:nowrap}
+  .sun .si{font-size:26px;line-height:1}
+  .sun .sl{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;line-height:1.1}
+  .sun .st{font-size:24px;font-weight:700;color:var(--blue-dk);font-variant-numeric:tabular-nums;line-height:1.1}
+  .sun .st small{font-size:14px;color:var(--muted);margin-left:3px;font-weight:600}
+  .sun .sc{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .alert{max-width:300px;font-size:16px;padding:7px 12px;border-radius:10px;background:var(--blue-lt);color:var(--text);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .alert.moderate{background:#fff1d6}
   .alert.severe{background:#fde2e0;color:#7a1c12}
   .alert.hidden{display:none}
 
-  /* tabs + ticker share the bottom row */
-  .bottom{display:grid;grid-template-columns:auto 1fr;background:var(--green-dk);color:#fff}
-  .tabs{display:flex}
-  .tab{min-width:104px;min-height:48px;padding:0 14px;border:0;border-right:1px solid rgba(255,255,255,.15);background:transparent;
-    color:rgba(255,255,255,.85);font:600 18px/48px "Noto Sans",sans-serif;cursor:pointer}
-  .tab.on{color:var(--green-dk);background:#fff}
+  /* breaking-news ticker: its own full-width row above the tabs */
+  .news{display:grid;grid-template-columns:auto 1fr;background:var(--blue-dk);color:#fff}
+  .nlabel{display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--red);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .nlabel .dot{width:9px;height:9px;border-radius:50%;background:#fff}
   .ticker{position:relative;overflow:hidden;white-space:nowrap}
-  .track{position:absolute;top:0;left:0;height:48px;line-height:48px;font-size:19px;will-change:transform}
+  .track{position:absolute;top:0;left:0;height:42px;line-height:42px;font-size:19px;will-change:transform}
   .nitem{margin:0 6px}
+  .nnew{font-size:12px;font-weight:700;color:var(--blue-dk);background:var(--gold-lt);border-radius:6px;padding:1px 6px;margin-right:8px;vertical-align:2px}
   .nsrc{font-size:13px;color:rgba(255,255,255,.65);margin-left:8px}
   .nsep{color:var(--gold-lt);margin:0 14px;font-size:12px}
   @keyframes tscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* tabs: the bottom row, equal-width touch targets */
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line)}
+  .tab{min-height:52px;border:0;border-right:1px solid var(--line);background:transparent;
+    color:var(--blue-dk);font:600 19px/52px "Noto Sans",sans-serif;cursor:pointer}
+  .tab:last-child{border-right:0}
+  .tab.on{color:#fff;background:var(--blue)}
   .status{position:absolute;right:18px;bottom:8px;font-size:13px;color:var(--amber);background:rgba(255,255,255,.9);padding:2px 8px;border-radius:8px}
   .status:empty{display:none}
 </style>
@@ -168,6 +216,32 @@
     </section>
     <section class="view" id="view-week"><div class="week" id="week"></div></section>
     <section class="view" id="view-lists"><div class="lists" id="lists"></div></section>
+    <section class="view" id="view-ramadan">
+      <div class="rmd">
+        <div class="rtop">
+          <div class="rcard sehri" id="rSehriCard">
+            <div class="rl">Sehri ends<span class="ar" lang="ar">السحور</span></div>
+            <div class="rt" id="rSehri">--:--</div>
+            <div class="rc" id="rSehriCd">&nbsp;</div>
+          </div>
+          <div class="rmid">
+            <div class="moon">🌙</div>
+            <div class="rd" id="rDay">Ramadan</div>
+            <div class="rs" id="rSub">&nbsp;</div>
+          </div>
+          <div class="rcard iftar" id="rIftarCard">
+            <div class="rl"><span class="ar" lang="ar">الإفطار</span>Iftar</div>
+            <div class="rt" id="rIftar">--:--</div>
+            <div class="rc" id="rIftarCd">&nbsp;</div>
+          </div>
+        </div>
+        <div class="card rtable">
+          <div class="rhead"><span>Sehri ends</span><span id="rTitle">Ramadan</span><span>Iftar</span></div>
+          <div class="rbody" id="rBody"><div class="empty">Loading the Ramadan timetable…</div></div>
+          <div class="rnote" id="rNote">&nbsp;</div>
+        </div>
+      </div>
+    </section>
     <section class="view" id="view-photos"><div class="photos"><span>Photo slideshow coming soon (Immich “Living Room” album)</span></div></section>
     <div class="status" id="status"></div>
   </main>
@@ -176,18 +250,26 @@
     <div class="wi" id="wIcon"></div>
     <div class="wt" id="wTemp"></div>
     <div class="wd" id="wDetail"></div>
+    <div class="sun" id="sun">
+      <div class="si">🌇</div>
+      <div><div class="sl">Sunset</div><div class="st" id="sunT">--:--</div></div>
+      <div class="sc" id="sunCd"></div>
+    </div>
     <div class="alert hidden" id="alert"></div>
   </section>
 
-  <footer class="bottom">
-    <nav class="tabs" id="tabs">
-      <button class="tab on" data-view="home">Home</button>
-      <button class="tab" data-view="week">Week</button>
-      <button class="tab" data-view="lists">Lists</button>
-      <button class="tab" data-view="photos">Photos</button>
-    </nav>
+  <section class="news">
+    <div class="nlabel"><span class="dot"></span>Breaking · US</div>
     <div class="ticker"><div class="track" id="track"></div></div>
-  </footer>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-view="home">Home</button>
+    <button class="tab" data-view="ramadan">Ramadan</button>
+    <button class="tab" data-view="week">Week</button>
+    <button class="tab" data-view="lists">Lists</button>
+    <button class="tab" data-view="photos">Photos</button>
+  </nav>
 </div>
 
 <script src="config.js"></script>
@@ -232,9 +314,10 @@ function record(key, data){
   const t = data.timings, h = data.date.hijri, timings = {};
   PRAYERS.forEach(p => timings[p.key] = String(t[p.key]).split(" ")[0]);
   timings.Imsak = String(t.Imsak || t.Fajr).split(" ")[0];
+  timings.Sunset = String(t.Sunset || t.Maghrib).split(" ")[0];
   return {
     key, timings,
-    hijriMonth: Number(h.month.number),
+    hijriMonth: Number(h.month.number), hijriYear: Number(h.year),
     hijri: `${h.day} ${h.month.en} ${h.year} AH`,
     hijriAr: `${toArDigits(Number(h.day))} ${h.month.ar} ${toArDigits(h.year)} هـ`,
     method: data.meta && data.meta.method ? data.meta.method.name : ""
@@ -276,10 +359,12 @@ function apply(rec){
       <div class="pn">${jumuah ? "Jumu'ah" : p.key}<span class="ar" lang="ar">${jumuah ? "الجمعة" : p.ar}</span></div>
       <div class="pt">${f.t}<small>${f.ap}</small></div></div>`;
   }).join("");
+  $("sunT").innerHTML = (f => `${f.t}<small>${f.ap}</small>`)(fmt12(rec.timings.Sunset || rec.timings.Maghrib));
+  loadRamadan();
   tick();
 }
 
-/* ---------- clock, next prayer, Ramadan ---------- */
+/* ---------- clock, next prayer, sunset, Ramadan ---------- */
 let lastDay = new Date().toDateString();
 const cdText = mins => { const s = Math.max(0, Math.round(mins * 60)); return `${Math.floor(s / 3600)}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; };
 function tick(){
@@ -313,6 +398,106 @@ function tick(){
     if (nowMin < sehri) line += ` · sehri in ${cdText(sehri - nowMin)}`;
     else if (nowMin < iftar) line += ` · iftar in ${cdText(iftar - nowMin)}`;
     $("ramadan").textContent = "🌙 " + line;
+  }
+
+  const sunset = toMin(T.timings.Sunset || T.timings.Maghrib);
+  $("sunCd").textContent = nowMin < sunset ? `in ${hmText(sunset - nowMin)}` : "passed";
+  tickRamadan(now, nowMin);
+}
+const hmText = mins => { const m = Math.max(0, Math.ceil(mins)); return m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m} min`; };
+
+/* ---------- Ramadan page: Sehri (left) and Iftar (right) for the whole month ----------
+   One request per year to Aladhan's Hijri calendar for month 9, same location/method/school/tune
+   as the prayer times; cached in localStorage so the page works offline once it has loaded it.
+   Before and during Ramadan it shows this year's month; after Ramadan, next year's. */
+let R = null, ramadanRetry = null;
+const dayStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+async function loadRamadan(){
+  if (!T || !T.hijriYear) return;
+  const year = T.hijriMonth > 9 ? T.hijriYear + 1 : T.hijriYear;
+  const key = [year, CONFIG.latitude, CONFIG.longitude, CONFIG.method, CONFIG.school, CONFIG.tune || ""].join("|");
+  if (R && R.key === key) return;
+  const cached = store.get("lr-ramadan");
+  if (cached && cached.key === key) { R = cached; renderRamadan(); return; }
+  try {
+    const url = `https://api.aladhan.com/v1/hijriCalendar/${year}/9?latitude=${CONFIG.latitude}&longitude=${CONFIG.longitude}`
+      + `&method=${CONFIG.method}&school=${CONFIG.school}` + (CONFIG.tune ? `&tune=${CONFIG.tune}` : "");
+    const data = (await getJSON(url, 20000)).data;
+    const days = data.map((d, i) => {
+      const [dd, mm, yy] = d.date.gregorian.date.split("-").map(Number);
+      return { n: i + 1, date: new Date(yy, mm - 1, dd).getTime(),
+               sehri: String(d.timings.Imsak || d.timings.Fajr).split(" ")[0],
+               fajr: String(d.timings.Fajr).split(" ")[0],
+               iftar: String(d.timings.Maghrib).split(" ")[0] };
+    });
+    if (!days.length) throw new Error("empty");
+    R = { key, year, days }; store.set("lr-ramadan", R); renderRamadan();
+  } catch(e) {
+    if (!R) $("rBody").innerHTML = `<div class="empty">Ramadan timetable unavailable — retrying…</div>`;
+    clearTimeout(ramadanRetry); ramadanRetry = setTimeout(loadRamadan, 10 * 60000);
+  }
+}
+const t12 = hhmm => (f => `${f.t}<small>${f.ap}</small>`)(fmt12(hhmm));
+let rDayShown = null;
+function renderRamadan(){
+  if (!R) return;
+  const today = dayStart(new Date());
+  $("rTitle").textContent = `Ramadan ${R.year}`;
+  $("rBody").innerHTML = R.days.map(d => {
+    const dt = new Date(d.date), cls = d.date === today ? " today" : d.date < today ? " past" : "";
+    const label = dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    return `<div class="rrow${cls}" id="rr-${d.n}"><span class="rsehri">${t12(d.sehri)}</span>`
+      + `<span class="rdate"><b>${d.n}</b>${esc(label)}</span><span class="rift">${t12(d.iftar)}</span></div>`;
+  }).join("");
+  const first = R.days[0], last = R.days[R.days.length - 1];
+  const fmtD = t => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  $("rNote").textContent = `${fmtD(first.date)} – ${fmtD(last.date)} by calculation; the start can differ by a day with the moon sighting. `
+    + `Sehri ends 10 min before Fajr.`;
+  rDayShown = today;
+  scrollRamadan();
+}
+function scrollRamadan(){
+  if (!R) return;
+  const today = dayStart(new Date());
+  const d = R.days.find(x => x.date >= today) || R.days[R.days.length - 1];
+  const row = $("rr-" + d.n), body = $("rBody");
+  if (row && body) body.scrollTop = Math.max(0, row.offsetTop - body.offsetTop - 46);
+}
+function tickRamadan(now, nowMin){
+  if (!R) return;
+  const today = dayStart(now);
+  if (rDayShown !== today) renderRamadan();                      // midnight: move the highlight
+  const i = R.days.findIndex(d => d.date === today);
+  const first = R.days[0], last = R.days[R.days.length - 1];
+  const setCard = (card, timeId, cdId, d, field, mins, label, on) => {
+    $(timeId).innerHTML = d ? t12(d[field]) : "--:--";
+    $(cdId).innerHTML = label;
+    $(card).classList.toggle("now", !!on);
+  };
+  if (i >= 0) {
+    const d = R.days[i], next = R.days[i + 1];
+    const sehri = toMin(d.sehri), iftar = toMin(d.iftar);
+    const fasting = nowMin >= sehri && nowMin < iftar;
+    const sD = nowMin < sehri ? d : next, sMins = nowMin < sehri ? sehri - nowMin : (next ? 1440 - nowMin + toMin(next.sehri) : 0);
+    const iD = nowMin < iftar ? d : next, iMins = nowMin < iftar ? iftar - nowMin : (next ? 1440 - nowMin + toMin(next.iftar) : 0);
+    setCard("rSehriCard", "rSehri", "rSehriCd", sD, "sehri", sMins,
+      sD ? `${sD === d ? "" : "Tomorrow · "}in <b>${cdText(sMins)}</b>` : "Last sehri done", !fasting && sD);
+    setCard("rIftarCard", "rIftar", "rIftarCd", iD, "iftar", iMins,
+      iD ? `${iD === d ? "" : "Tomorrow · "}in <b>${cdText(iMins)}</b>` : "Eid Mubarak", fasting);
+    $("rDay").textContent = `Day ${d.n} of ${R.days.length}`;
+    $("rSub").textContent = fasting ? "Fasting" : (nowMin >= iftar ? "Iftar time ✓" : "Before sehri");
+  } else if (today < first.date) {
+    const days = Math.round((first.date - today) / 86400000);
+    setCard("rSehriCard", "rSehri", "rSehriCd", first, "sehri", 0, "First sehri", false);
+    setCard("rIftarCard", "rIftar", "rIftarCd", first, "iftar", 0, "First iftar", false);
+    $("rDay").textContent = days === 1 ? "Begins tomorrow" : `Begins in ${days} days`;
+    $("rSub").textContent = new Date(first.date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  } else {
+    setCard("rSehriCard", "rSehri", "rSehriCd", last, "sehri", 0, "Last sehri", false);
+    setCard("rIftarCard", "rIftar", "rIftarCd", last, "iftar", 0, "Last iftar", false);
+    $("rDay").textContent = "Eid Mubarak";
+    $("rSub").textContent = `Ramadan ${R.year} complete`;
+    if (T && T.hijriMonth > 9) loadRamadan();                     // fetches next year's month
   }
 }
 
@@ -383,20 +568,20 @@ function showAlert(){
   el.textContent = `${a.icon || "⚠️"} ${a.text}` + (alerts.length > 1 ? `  (${alertIdx % alerts.length + 1}/${alerts.length})` : "");
 }
 
-/* ---------- news ticker: Bengali feeds + the NYC feeds (US_NEWS_FEEDS on this box) ---------- */
+/* ---------- news ticker: US breaking news only (the "top" group: TOP_NEWS_FEEDS, NBC/CBS/ABC by default) ---------- */
 let tickerSig = "";
+const NEW_MINUTES = 60;                          // headlines younger than this get a NEW tag
 async function loadNews(){
   try {
     const j = await getJSON("news.json?t=" + Date.now());
-    const bn = (j.bn || j.items || []).filter(i => i && i.title), us = (j.us || []).filter(i => i && i.title);
-    const items = [];
-    for (let k = 0; k < Math.max(bn.length, us.length); k++) { if (bn[k]) items.push(bn[k]); if (us[k]) items.push(us[k]); }
-    const sig = JSON.stringify(items);
+    const items = (j.top || []).filter(i => i && i.title && !/^(WATCH|VIDEO|LISTEN)\s*:/i.test(i.title)).slice(0, 15);
+    const fresh = i => i.ts && Date.now() / 1000 - i.ts < NEW_MINUTES * 60;
+    const sig = JSON.stringify(items.map(i => [i.title, fresh(i)]));
     if (sig === tickerSig) return;               // unchanged: don't restart mid-headline
     tickerSig = sig;
     const track = $("track");
     if (!items.length) { track.innerHTML = ""; return; }
-    const one = items.map(i => `<span class="nitem">${esc(i.title)}<span class="nsrc">${esc(i.source || "")}</span></span>`).join('<span class="nsep">◆</span>') + '<span class="nsep">◆</span>';
+    const one = items.map(i => `<span class="nitem">${fresh(i) ? '<span class="nnew">NEW</span>' : ""}${esc(i.title)}<span class="nsrc">${esc(i.source || "")}</span></span>`).join('<span class="nsep">◆</span>') + '<span class="nsep">◆</span>';
     track.innerHTML = one + one;
     requestAnimationFrame(() => {
       const secs = Math.max(30, (track.scrollWidth / 2) / (window.innerWidth * CONFIG.newsSpeed));
@@ -412,6 +597,7 @@ function show(view){
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.view === view));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + view));
   clearTimeout(homeTimer);
+  if (view === "ramadan") scrollRamadan();
   if (view !== "home") homeTimer = setTimeout(() => show("home"), CONFIG.homeAfterSeconds * 1000);
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) show(b.dataset.view); });
@@ -443,7 +629,7 @@ document.addEventListener("click", e => {
 function setStatus(msg){ $("status").textContent = msg || ""; }
 
 /* ---------- start ---------- */
-if (/^#(week|lists|photos)$/.test(location.hash)) show(location.hash.slice(1));   // e.g. for screenshots
+if (/^#(ramadan|week|lists|photos)$/.test(location.hash)) show(location.hash.slice(1));   // e.g. for screenshots
 loadTimings(); loadFamily(); loadWeather(); loadNews();
 tick(); setInterval(tick, 1000);
 setInterval(loadFamily, 60 * 1000);

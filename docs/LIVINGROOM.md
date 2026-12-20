@@ -33,13 +33,21 @@ times, news and weather. It does not touch the display stack, GRUB or Docker.
 
 - **Top bar:** clock, Gregorian + Hijri date, next prayer with countdown (amber in the last 10 min).
   In Ramadan (Hijri month 9) a line shows sehri end (Aladhan's Imsak) and iftar (Maghrib) with a countdown.
-- **Tabs (bottom left):** Home · Week · Lists · Photos. Other tabs return to Home after 90 s without a touch.
-  `http://localhost:8080/#week` (or `#lists`, `#photos`) opens a tab directly.
+- **Tabs (bottom row):** Home · Ramadan · Week · Lists · Photos. Other tabs return to Home after 90 s
+  without a touch. `http://localhost:8080/#ramadan` (or `#week`, `#lists`, `#photos`) opens a tab directly.
 - **Home:** today's prayer times (Jumu'ah on Fridays) and the family calendar for today + 3 days
   (`LR_CALENDAR_DAYS`).
-- **Bottom:** weather + alerts (`weather.json`), one ticker mixing the Bengali feeds (`NEWS_FEEDS`) and
-  NYC local news (`US_NEWS_FEEDS`, labelled `NYC` on this box).
-- Light on purpose for the J1900: no background photos, no blur, one CSS-transform ticker.
+- **Ramadan:** Sehri on the left, Iftar on the right: today's (or the next) times with a countdown, the card
+  for what comes next highlighted, and below it the whole month as a timetable (Sehri · day and date · Iftar),
+  scrolled to today. Sehri ends at Aladhan's Imsak (10 min before Fajr); Iftar is Maghrib. The month comes
+  from Aladhan's Hijri calendar for month 9 with the same location/method/school/tune, once per year,
+  cached in the browser. Before Ramadan it counts down to the first day; after it, it shows next year's.
+  Dates are by calculation and can differ by a day from the local moon sighting.
+- **Weather strip:** weather, **sunset** time with a countdown, and alerts (`weather.json`).
+- **Ticker:** US breaking news only: the `top` group of `news.json` (`TOP_NEWS_FEEDS`, NBC/CBS/ABC by
+  default), newest first, video-only items (`WATCH:` etc.) skipped, anything under an hour old tagged NEW.
+  The Bengali and NYC groups are not shown; `NEWS_FEEDS=""` and `US_NEWS_FEEDS=""` stop fetching them.
+- Soft blue-and-white theme over one still masjid photo; no blur, one CSS-transform ticker, light for the J1900.
 
 ## Family calendar (Nextcloud)
 

@@ -37,10 +37,11 @@ LR_CALENDAR_DAYS=4                # Home: today + 3 days
 # ---- Weather & news ----
 WEATHER=true
 NEWS_TICKER=true
-NEWS_FEEDS="BBC বাংলা|https://feeds.bbci.co.uk/bengali/rss.xml;DW বাংলা|https://rss.dw.com/rdf/rss-ben-all"
-US_NEWS_TICKER=true            # on this box the "US" feed group carries NYC local news
-US_NEWS_LABEL="NYC"
-US_NEWS_FEEDS="amNY|https://www.amny.com/feed/;Gothamist|https://gothamist.com/feed"
+# The living-room ticker shows US breaking news only (the "top" group, newest first).
+# Verify any feed you add with:  /opt/athan/test-feeds.py "$TOP_NEWS_FEEDS"
+TOP_NEWS_FEEDS="NBC News|https://feeds.nbcnews.com/nbcnews/public/news;CBS News|https://www.cbsnews.com/latest/rss/main;ABC News|https://abcnews.go.com/abcnews/topstories"
+NEWS_FEEDS=""                  # Bengali feeds: not shown on this page, so not fetched
+US_NEWS_FEEDS=""               # NYC/markets feeds: not shown on this page, so not fetched
 NEWS_SPEED=0.055
 
 # Not used on the living-room page
