@@ -129,6 +129,21 @@ docker compose -f /opt/athan/docker-compose.yml ps
 systemctl restart lightdm                # restart the kiosk display
 ```
 
+### Night dimming (kitchen TV)
+
+`scripts/night-dim.sh FROM TO LEVEL` lowers the TV's brightness through `xrandr` between two times
+(software dimming: the TV's backlight isn't reachable over HDMI). It sets whatever the current time
+calls for, so it runs from the kiosk user's crontab every 5 minutes and after a reboot, with no sudo:
+
+```bash
+install -Dm755 scripts/night-dim.sh ~/.local/bin/night-dim.sh     # as the kiosk user (putu)
+crontab -e
+*/5 * * * * /home/putu/.local/bin/night-dim.sh 23:00 04:00 0.4 >/dev/null 2>&1
+@reboot sleep 90 && /home/putu/.local/bin/night-dim.sh 23:00 04:00 0.4 >/dev/null 2>&1
+```
+
+`LEVEL` is 0–1 (0.4 = 40 %); below about 0.3 text gets hard to read.
+
 ## Repository layout
 
 ```
@@ -138,6 +153,7 @@ scripts/schedule-athan.sh fetches times, queues at jobs, writes web/timings.json
 scripts/play-adhan.sh     plays the adhan (per-prayer file and volume)
 scripts/apply-config.sh   /etc/default/athan -> web/config.js
 scripts/fetch-media.sh    downloads backgrounds and adhan
+scripts/night-dim.sh      dims the TV between two times (kiosk user cron)
 scripts/fetch-news.py     RSS/RDF/Atom headlines -> web/news.json
 scripts/fetch-weather.py  Open-Meteo + NWS alerts -> web/weather.json
 scripts/fetch-family.py   CalDAV calendar + reminder lists -> web/family.json
