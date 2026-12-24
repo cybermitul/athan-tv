@@ -372,7 +372,6 @@ function tick(){
   $("clock").innerHTML = `${now.getHours() % 12 || 12}:${pad(now.getMinutes())}<small>${now.getHours() >= 12 ? "PM" : "AM"}</small>`;
   $("greg").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
   if (now.toDateString() !== lastDay) { lastDay = now.toDateString(); loadTimings(); loadFamily(); }
-  if (now.getHours() === 3 && now.getMinutes() === 0 && performance.now() > 120000) location.reload();   // daily fresh start
   if (!T) return;
 
   const nowMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
